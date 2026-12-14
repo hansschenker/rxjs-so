@@ -9,17 +9,99 @@
   },
   "checks": [
     {
-      "status": "pending-ci",
+      "status": "passed",
+      "verifiedCommit": "61e48e7bcb1494f304fdedab96b17313a7b5e9c6",
       "commands": [
+        "npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json",
+        "npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json",
         "npm run verify",
         "npm run benchmark:mock",
         "npm run verify:knowledge-upstream",
         "npm run verify:construction-upstream -- --online",
         "npm run demo:construction"
-      ]
+      ],
+      "tests": {
+        "total": 340,
+        "passed": 340,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "newSO07": 37
+      },
+      "syntheticBenchmark": {
+        "planned": 32,
+        "observed": 32,
+        "baselineStrictPasses": 16,
+        "groundedStrictPasses": 16,
+        "bothPassPairs": 16,
+        "liveModel": false
+      },
+      "pinnedKnowledgeChecks": 5,
+      "pinnedConstructionChecks": 7,
+      "ci": {
+        "push": "https://github.com/hansschenker/rxjs-so/actions/runs/49329826057",
+        "pullRequest": "https://github.com/hansschenker/rxjs-so/actions/runs/49329842181"
+      }
     }
   ],
   "liveProvider": "not-run",
   "review": "synthetic test identity; not real approval",
-  "scopeLimit": "Local bounded integration prototype; later CSE packages remain planned; no production deployment or generalized proof."
+  "scopeLimit": "Local bounded integration prototype; later CSE packages remain planned; no production deployment or generalized proof.",
+  "demo": {
+    "mode": "synthetic-provider-and-review",
+    "providerRequests": 1,
+    "fixtures": [
+      {
+        "id": "long",
+        "observed": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "terminal": "complete",
+        "status": "passed"
+      },
+      {
+        "id": "short",
+        "observed": [
+          8,
+          12
+        ],
+        "terminal": "complete",
+        "status": "passed"
+      },
+      {
+        "id": "empty",
+        "observed": [],
+        "terminal": "complete",
+        "status": "passed"
+      },
+      {
+        "id": "projection-error",
+        "observed": [
+          2
+        ],
+        "terminal": "error",
+        "status": "passed"
+      }
+    ],
+    "preConnection": {
+      "businessSourceReads": 0,
+      "businessProjectionCalls": 0
+    },
+    "explicitConnection": {
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "terminal": "complete",
+      "sourceReads": 5,
+      "businessCalls": 5
+    }
+  }
 }
