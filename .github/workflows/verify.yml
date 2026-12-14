@@ -17,4 +17,6 @@ jobs:
           node-version: '22.16.0'
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json
+      - run: npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json
       - run: npm run verify
+      - run: npm run verify:knowledge-upstream

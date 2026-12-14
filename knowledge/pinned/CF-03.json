@@ -1,0 +1,70 @@
+{
+  "id": "CF-03",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "candidate-not-adopted",
+  "provenance": {
+    "repository": "hansschenker/rxjs-formal-way",
+    "commit": "9034dadb805bf0a6e45801e05f2d83cf7290eca3",
+    "composition": {
+      "path": "docs/M03-COMPOSITIONAL-PIPELINES.md",
+      "blob": "fccbc8e84fb7764b3491d9b54550f379434ac6ef"
+    },
+    "ownership": {
+      "path": "docs/COMPOSITION-AND-OWNERSHIP.md",
+      "blob": "6917db503e0945bc6e8169059f43a0ce13bb2706"
+    },
+    "scope": "workflow-level witness and ownership contract; does not replace canonical local models or M03 kernel"
+  },
+  "dimensions": {
+    "description": "typed nodes, ports and edges; no connection until explicit subscribe",
+    "execution": "local state, live connection graph, state ownership, pending effects, clock and ordered actions",
+    "identity": "generation for shared execution; unique occurrence IDs for consumer, logical timer and inner",
+    "dispatch": "non-reentrant stable macrosteps in supplied delivery order; equal timestamps permitted",
+    "observation": "V,N,L as declared; logical resource reservations and native subscription intervals, not physical teardown micro-order"
+  },
+  "profile": {
+    "graph": "source -> debounceTime(d) -> switchMap(project) -> distinctUntilChanged() -> share(default reset)",
+    "input": "string query",
+    "output": "string result",
+    "duration": "positive safe integer, logical time",
+    "source": "one logical source subscription per active generation",
+    "consumers": "ordered unique subscription occurrences; attach to existing generation; no replay",
+    "stateOwner": "debounce, inner and distinct memory owned by shared upstream generation",
+    "timing": "new source value replaces logical silence obligation; current inner remains until next admitted query",
+    "completion": "normal source completion flushes pending query, then waits for current inner; errors discard pending and terminate",
+    "cancellation": "close old observation on admission; last consumer detaches and closes all owned resources without terminal output",
+    "reset": "error, completion or last disconnect reset generation-local memory; later connection allocates fresh generation",
+    "stale": "ignore old generation, timer and inner signals; early logical timer event has no release effect",
+    "callback": "inner-open reserves work; external outcome includes projection failure as inner-error; no arbitrary synchronous reentry"
+  },
+  "obligations": [
+    "CF03-V01",
+    "CF03-V02",
+    "CF03-V03",
+    "CF03-V04",
+    "CF03-V05",
+    "CF03-V06",
+    "CF03-V07",
+    "CF03-V08",
+    "CF03-V09",
+    "CF03-V10"
+  ],
+  "excluded": [
+    "universal graph interpreter",
+    "physical scheduler-action identity",
+    "exact native callback/teardown micro-order",
+    "arbitrary synchronous reentrant execution",
+    "feedback cycles",
+    "alternative share reset or replay profiles",
+    "automatic proof of physical cancellation",
+    "full native differential equivalence"
+  ],
+  "review": {
+    "conceptualGate": "accepted-scoped",
+    "date": "2026-12-12",
+    "reviewer": "Hans Schenker",
+    "basis": "authorization to proceed to CF-04",
+    "architectureAdoption": "candidate-not-adopted"
+  }
+}
