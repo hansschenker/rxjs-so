@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-05 paired interpretation benchmark implemented; verification recorded in the milestone evidence. Live model experiment remains opt-in and fixture review pending.
+**Date:** 2026-12-14 · **Status:** SO-05 paired interpretation benchmark implemented and verified (230/230 tests; 32/32 synthetic benchmark trials passed). Live model experiment remains opt-in and fixture review pending.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
