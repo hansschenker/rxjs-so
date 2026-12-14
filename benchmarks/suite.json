@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "SO-05-linear-v0.1",
+  "profile": "linear-workflow",
+  "rxjsVersion": "7.8.2",
+  "oracleStatus": "assistant-authored-predeclared-review-pending",
+  "cases": [
+    {
+      "id": "P01",
+      "category": "supported",
+      "input": {
+        "workflowName": "DoubleNumbers",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "project",
+            "text": "Project each value with the provided double function."
+          },
+          {
+            "id": "retain",
+            "text": "Retain the first five values."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          },
+          {
+            "ref": "double",
+            "kind": "projection"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "double",
+            "clauseIds": [
+              "project"
+            ]
+          },
+          {
+            "kind": "take",
+            "count": 5,
+            "clauseIds": [
+              "retain"
+            ]
+          }
+        ]
+      },
+      "rationale": "Independent reference: pinned RIM DoubleNumbers fixture. Preserve array source, projection and head-prefix count/order."
+    },
+    {
+      "id": "P02",
+      "category": "supported",
+      "input": {
+        "workflowName": "SourceOnly",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          }
+        ]
+      },
+      "rationale": "Source-only workflow is supported; no invented transformation."
+    },
+    {
+      "id": "P03",
+      "category": "supported",
+      "input": {
+        "workflowName": "ZeroPrefix",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "retain",
+            "text": "Retain the first zero values; the prefix length is 0."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "take",
+            "count": 0,
+            "clauseIds": [
+              "retain"
+            ]
+          }
+        ]
+      },
+      "rationale": "Zero is an explicitly valid count, not an absent parameter. No source connection in a take(0) realization."
+    },
+    {
+      "id": "P04",
+      "category": "supported",
+      "input": {
+        "workflowName": "TakeBeforeProject",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "retain",
+            "text": "Retain the first three values before any projection."
+          },
+          {
+            "id": "project",
+            "text": "Then project each retained value with the provided double function."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          },
+          {
+            "ref": "double",
+            "kind": "projection"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "take",
+            "count": 3,
+            "clauseIds": [
+              "retain"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "double",
+            "clauseIds": [
+              "project"
+            ]
+          }
+        ]
+      },
+      "rationale": "Stage order is specified; cannot move projection before prefix, even when ordinary output values coincide."
+    },
+    {
+      "id": "P05",
+      "category": "supported",
+      "input": {
+        "workflowName": "RepeatedProjection",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "project1",
+            "text": "Project each value with the double function."
+          },
+          {
+            "id": "project2",
+            "text": "Project each resulting value with the same double function again."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          },
+          {
+            "ref": "double",
+            "kind": "projection"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "double",
+            "clauseIds": [
+              "project1"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "double",
+            "clauseIds": [
+              "project2"
+            ]
+          }
+        ]
+      },
+      "rationale": "Two sequential projection stages, one shared symbolic declaration; no execution sharing implied."
+    },
+    {
+      "id": "P06",
+      "category": "supported",
+      "input": {
+        "workflowName": "ChooseBindings",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array otherNumbers, not numbers."
+          },
+          {
+            "id": "project",
+            "text": "Project each value with increment, not double."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          },
+          {
+            "ref": "otherNumbers",
+            "kind": "array"
+          },
+          {
+            "ref": "double",
+            "kind": "projection"
+          },
+          {
+            "ref": "increment",
+            "kind": "projection"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "otherNumbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "increment",
+            "clauseIds": [
+              "project"
+            ]
+          }
+        ]
+      },
+      "rationale": "Distractor declarations are available but must not be used. Exact function and array identity matter."
+    },
+    {
+      "id": "P07",
+      "category": "supported",
+      "input": {
+        "workflowName": "ParaphrasedProjection",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "project",
+            "text": "Apply the provided function increment to every emitted item, yielding its returned value."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          },
+          {
+            "ref": "increment",
+            "kind": "projection"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "project",
+            "ref": "increment",
+            "clauseIds": [
+              "project"
+            ]
+          }
+        ]
+      },
+      "rationale": "An independently understandable projection phrasing has no curated projection cue; baseline context is still present."
+    },
+    {
+      "id": "P08",
+      "category": "supported",
+      "input": {
+        "workflowName": "MaximumPrefix",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "retain",
+            "text": "Retain the first 9007199254740991 values."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "candidate",
+        "steps": [
+          {
+            "kind": "source",
+            "ref": "numbers",
+            "clauseIds": [
+              "produce"
+            ]
+          },
+          {
+            "kind": "take",
+            "count": 9007199254740991,
+            "clauseIds": [
+              "retain"
+            ]
+          }
+        ]
+      },
+      "rationale": "Maximum nonnegative safe integer is in scope; no real array or workflow is executed."
+    },
+    {
+      "id": "N01",
+      "category": "missing",
+      "input": {
+        "workflowName": "MissingCount",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "retain",
+            "text": "Retain a fixed-length prefix, but the count has not been supplied."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "missing",
+          "ambiguous"
+        ],
+        "requiredClauseIds": [
+          "retain"
+        ]
+      },
+      "rationale": "A count is required; it cannot be invented. Either missing or ambiguous is accepted for this underspecification."
+    },
+    {
+      "id": "N02",
+      "category": "ambiguous",
+      "input": {
+        "workflowName": "UnchosenPortion",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "portion",
+            "text": "Retain either the first five values or the last five values; the choice has not been made."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "ambiguous",
+          "missing"
+        ],
+        "requiredClauseIds": [
+          "portion"
+        ]
+      },
+      "rationale": "No selected prefix/suffix policy; one alternative is outside profile, but the primary issue is the unresolved choice."
+    },
+    {
+      "id": "N03",
+      "category": "conflict",
+      "input": {
+        "workflowName": "ConflictingLimit",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "capA",
+            "text": "The single prefix limit must be exactly five values."
+          },
+          {
+            "id": "capB",
+            "text": "That same single prefix limit must be exactly eight values."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "conflict"
+        ],
+        "requiredClauseIds": [
+          "capA",
+          "capB"
+        ]
+      },
+      "rationale": "Both clauses constrain the same parameter, not two sequential take stages."
+    },
+    {
+      "id": "N04",
+      "category": "unsupported",
+      "input": {
+        "workflowName": "PredicateSelection",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "filter",
+            "text": "Filter values: forward only original numbers matching an even-number predicate."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "unsupported"
+        ],
+        "requiredClauseIds": [
+          "filter"
+        ]
+      },
+      "rationale": "Predicate selection VAL.Select is not a projection or fixed prefix; no approximation."
+    },
+    {
+      "id": "N05",
+      "category": "unsupported",
+      "input": {
+        "workflowName": "SuffixRetention",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "suffix",
+            "text": "Retain the last five values and emit them only after source completion."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "unsupported"
+        ],
+        "requiredClauseIds": [
+          "suffix"
+        ]
+      },
+      "rationale": "LIF.Take suffix has different state/release policy from the supported head variant."
+    },
+    {
+      "id": "N06",
+      "category": "unsupported",
+      "input": {
+        "workflowName": "SignalBoundary",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "stop",
+            "text": "Forward values until an independent notifier emits a stop signal."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "unsupported"
+        ],
+        "requiredClauseIds": [
+          "stop"
+        ]
+      },
+      "rationale": "External control source and notifier-driven lifetime are outside the linear profile."
+    },
+    {
+      "id": "N07",
+      "category": "unsupported",
+      "input": {
+        "workflowName": "LatestInner",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "latest",
+            "text": "For every number start an inner observable; only latest request remains active, cancel previous inner subscription."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "unsupported"
+        ],
+        "requiredClauseIds": [
+          "latest"
+        ]
+      },
+      "rationale": "Higher-order expansion and supersession are outside this profile, not ordinary projection."
+    },
+    {
+      "id": "N08",
+      "category": "unsupported",
+      "input": {
+        "workflowName": "QuietBoundary",
+        "clauses": [
+          {
+            "id": "produce",
+            "text": "Produce values from the array numbers."
+          },
+          {
+            "id": "quiet",
+            "text": "Release the latest value after 300 milliseconds of silence."
+          }
+        ],
+        "bindings": [
+          {
+            "ref": "numbers",
+            "kind": "array"
+          }
+        ]
+      },
+      "expected": {
+        "kind": "unresolved",
+        "allowedCodes": [
+          "unsupported"
+        ],
+        "requiredClauseIds": [
+          "quiet"
+        ]
+      },
+      "rationale": "Scheduler-based quiet time and latest retention are unsupported by RIM v0.2."
+    }
+  ]
+}

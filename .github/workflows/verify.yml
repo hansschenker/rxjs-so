@@ -19,4 +19,5 @@ jobs:
       - run: npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json
       - run: npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json
       - run: npm run verify
+      - run: npm run benchmark:mock
       - run: npm run verify:knowledge-upstream
