@@ -1,0 +1,52 @@
+{
+  "milestone": "SO-05",
+  "date": "2026-12-14",
+  "scope": "RIM v0.2 linear-workflow / paired baseline versus SO-04",
+  "suite": {
+    "id": "SO-05-linear-v0.1",
+    "cases": 16,
+    "supported": 8,
+    "expectedUnresolved": 8,
+    "oracleStatus": "assistant-authored-predeclared-review-pending",
+    "reference": "P01 anchored in pinned RIM; remaining cases require human review"
+  },
+  "checks": [
+    {
+      "status": "passed-on-github-actions",
+      "verifiedCommit": "e965f6c344daa109761ade469b3208533b0b67f0",
+      "commands": [
+        "npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json",
+        "npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json",
+        "npm run verify",
+        "npm run benchmark:mock",
+        "npm run verify:knowledge-upstream"
+      ],
+      "testsPassed": 230,
+      "testsFailed": 0,
+      "testsCancelled": 0,
+      "testsSkipped": 0,
+      "priorTests": 170,
+      "newSO05Tests": 60,
+      "upstreamFilesVerified": 5,
+      "pullRequestRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49323816619",
+      "pushRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49323789968",
+      "jobId": 151773947650
+    }
+  ],
+  "liveExperiment": "not-run; no model-quality or knowledge-uplift result",
+  "pricing": "user-supplied optional rates only",
+  "syntheticPositiveControl": {
+    "planned": 32,
+    "observed": 32,
+    "baselineStrictPasses": 16,
+    "groundedStrictPasses": 16,
+    "bothPassPairs": 16,
+    "baselineOnlyPairs": 0,
+    "groundedOnlyPairs": 0,
+    "unresolvedRecallEachArm": 1,
+    "falseCandidateRateEachArm": 0,
+    "strictPassDeltaPercentagePoints": 0,
+    "estimatedUsd": null,
+    "interpretation": "Oracle echo verifies the harness only; not evidence of model quality or knowledge uplift."
+  }
+}

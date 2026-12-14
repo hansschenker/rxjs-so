@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-04 versioned semantic knowledge selection and provenance integration implemented and verified (170/170 tests; all five upstream source pins verified). Live provider admission remains opt-in.
+**Date:** 2026-12-14 · **Status:** SO-05 paired interpretation benchmark implemented and verified (230/230 tests; 32/32 synthetic benchmark trials passed). Live model experiment remains opt-in and fixture review pending.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
@@ -37,6 +37,7 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 - [SO-02 — Schema Contract](docs/SO-02.md) · [Verification](evidence/SO-02.json)
 - [SO-03 — OpenAI Adapter](docs/SO-03.md) · [Verification](evidence/SO-03.json)
 - [SO-04 — Semantic Knowledge Integration](docs/SO-04.md) · [Knowledge pins](knowledge/pins.json) · [Verification](evidence/SO-04.json)
+- [SO-05 — Interpretation Benchmark](docs/SO-05.md) · [Predeclared cases](benchmarks/suite.json) · [Verification](evidence/SO-05.json)
 - [Architecture and First Principles](docs/ARCHITECTURE.md)
 - [Schema Design Principles](docs/SCHEMA-DESIGN.md)
 - [SO-01–SO-07 Roadmap](docs/ROADMAP.md)
