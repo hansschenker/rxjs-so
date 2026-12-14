@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-02 bounded schema contract implemented and locally verified; no live provider call yet. SO-03 next.
+**Date:** 2026-12-14 · **Status:** SO-03 provider adapter and RxJS lifecycle implemented; local provider verification passed. Full RxJS and live admission gates tracked separately.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
@@ -35,6 +35,7 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 
 - [SO-01 — Conceptual Foundations](docs/SO-01.md)
 - [SO-02 — Schema Contract](docs/SO-02.md) · [Verification](evidence/SO-02.json)
+- [SO-03 — OpenAI Adapter](docs/SO-03.md) · [Verification](evidence/SO-03.json)
 - [Architecture and First Principles](docs/ARCHITECTURE.md)
 - [Schema Design Principles](docs/SCHEMA-DESIGN.md)
 - [SO-01–SO-07 Roadmap](docs/ROADMAP.md)
@@ -45,7 +46,7 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 - [RIM v0.2 — linear workflow](https://github.com/hansschenker/rxjs-rim/blob/70bef22a2fbfa2f6aba8565669f21e73be13f461/spec/linear-workflow.schema.json)
 - [DoubleNumbers canonical example](https://github.com/hansschenker/rxjs-rim/blob/70bef22a2fbfa2f6aba8565669f21e73be13f461/examples/double-numbers.linear.rim.json)
 
-These are separate bounded profiles, not one universal model. SO-02 audits both profiles and implements the linear-workflow contract only. See [pins](spec/pins.json), the generated [wire schema](spec/linear-workflow.wire.schema.json), and [DoubleNumbers fixtures](fixtures/). Live provider acceptance is deferred to SO-03.
+These are separate bounded profiles, not one universal model. SO-02 audits both profiles and implements the linear-workflow contract only. See [pins](spec/pins.json), the generated [wire schema](spec/linear-workflow.wire.schema.json), and [DoubleNumbers fixtures](fixtures/). The SO-03 adapter uses this schema; live provider admission remains opt-in.
 
 ## Ecosystem
 
@@ -55,7 +56,7 @@ These are separate bounded profiles, not one universal model. SO-02 audits both 
 
 ## Local verification
 
-Node.js 22.13+ and TypeScript 5.8.3. No API key or runtime dependency required.
+Node.js 22.13+, TypeScript 5.8.3 and RxJS 7.8.2. Mocked checks do not need an API key.
 
 ```sh
 npm install
@@ -66,4 +67,4 @@ python -m pip install -r requirements-dev.txt
 python scripts/verify-jsonschema.py
 ```
 
-The schema boundary does not subscribe to or execute any RxJS workflow. The first provider request and explicit RxJS lifecycle are SO-03 deliverables.
+The adapter is on-demand and independent per subscription. `npm run verify:provider` checks the HTTP/contract boundary without RxJS when TypeScript is already installed. See [SO-03](docs/SO-03.md) for the full lifecycle verification and opt-in live request. No business workflow is executed.

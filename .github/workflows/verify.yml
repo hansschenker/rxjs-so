@@ -1,0 +1,20 @@
+name: Verify SO contract and adapter
+on:
+  push:
+    branches: [main, 'milestone/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json
+      - run: npm run verify

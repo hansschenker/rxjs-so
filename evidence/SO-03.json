@@ -1,0 +1,41 @@
+{
+  "milestone": "SO-03",
+  "date": "2026-12-14",
+  "scope": "SO-02 wire v0.1.0 / RxJS 7.8.2 / Responses API",
+  "environment": {
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "pythonJsonschema": "4.26.0"
+  },
+  "checks": [
+    {
+      "command": "npm run verify:provider",
+      "status": "passed",
+      "typecheck": "passed",
+      "testsPassed": 106,
+      "testsFailed": 0,
+      "so02RegressionTests": 59,
+      "so03ProviderTests": 47
+    },
+    {
+      "command": "python scripts/verify-jsonschema.py",
+      "status": "passed",
+      "testsPassed": 14,
+      "testsFailed": 0
+    },
+    {
+      "command": "npm run verify",
+      "status": "blocked-locally",
+      "reason": "npm registry DNS EAI_AGAIN; actual RxJS 7.8.2 package not installed",
+      "lifecycleTestsPrepared": 24
+    },
+    {
+      "command": "SO_LIVE=1 npm run live",
+      "status": "not-run",
+      "reason": "explicit opt-in and configured API credentials/model required"
+    }
+  ],
+  "liveProviderCompatibility": "unverified",
+  "semanticAcceptance": "not implemented; candidate only",
+  "ci": "workflow prepared; no run result claimed in this file"
+}
