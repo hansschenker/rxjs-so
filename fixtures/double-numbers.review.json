@@ -1,0 +1,85 @@
+{
+  "reviewVersion": "0.1.0",
+  "profile": "linear-workflow",
+  "vocabularyCommit": "b3bf982dd375bf14e684d2f0c6307a3de7bcb695",
+  "reviewId": "SO06-fixture-double-numbers",
+  "reviewer": "Synthetic fixture reviewer (not a human approval)",
+  "input": {
+    "workflowName": "DoubleNumbers",
+    "clauses": [
+      {
+        "id": "produce",
+        "text": "Produce values from the array numbers."
+      },
+      {
+        "id": "project",
+        "text": "Project each value with the provided double function."
+      },
+      {
+        "id": "retain",
+        "text": "Retain the first five values."
+      }
+    ],
+    "bindings": [
+      {
+        "ref": "numbers",
+        "kind": "array"
+      },
+      {
+        "ref": "double",
+        "kind": "projection"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "id": "source",
+      "claims": [
+        {
+          "clauseIds": [
+            "produce"
+          ],
+          "choices": [
+            {
+              "kind": "source",
+              "ref": "numbers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projection",
+      "claims": [
+        {
+          "clauseIds": [
+            "project"
+          ],
+          "choices": [
+            {
+              "kind": "project",
+              "ref": "double"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "claims": [
+        {
+          "clauseIds": [
+            "retain"
+          ],
+          "choices": [
+            {
+              "kind": "take",
+              "count": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": []
+}
