@@ -1,6 +1,6 @@
 {
   "name": "rxjs-so",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,8 +8,8 @@
   },
   "scripts": {
     "generate": "node --experimental-strip-types scripts/generate.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "npm run build:upstream && tsc --noEmit",
+    "test": "npm run build:upstream && node --experimental-strip-types --test tests/*.test.mjs",
     "verify": "npm run typecheck && npm test",
     "typecheck:provider": "tsc -p tsconfig.provider.json",
     "test:provider": "node --experimental-strip-types --test tests/contract.test.mjs tests/openai.test.mjs",
@@ -19,7 +19,10 @@
     "verify:knowledge-upstream": "node scripts/verify-knowledge-upstream.mjs",
     "inspect:knowledge": "node --experimental-strip-types scripts/inspect-knowledge.mjs",
     "benchmark:mock": "node --experimental-strip-types scripts/benchmark.mjs mock",
-    "benchmark:live": "node --experimental-strip-types scripts/benchmark.mjs live"
+    "benchmark:live": "node --experimental-strip-types scripts/benchmark.mjs live",
+    "build:upstream": "tsc -p tsconfig.upstream.json",
+    "verify:construction-upstream": "node scripts/verify-construction-upstream.mjs",
+    "demo:construction": "npm run build:upstream && node --experimental-strip-types scripts/demo-construction.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

@@ -5,3 +5,4 @@ coverage/
 !.env.example
 __pycache__/
 benchmark-results/
+.upstream-dist/
