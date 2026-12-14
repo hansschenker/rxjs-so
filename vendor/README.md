@@ -1,0 +1,3 @@
+# Pinned upstream source
+
+These files are verbatim source snapshots of Hans Schenker's `rxjs-ril` (RIL-03) and `rxjs-cse` (M01 vocabulary) at the revisions in [construction-pins.json](../spec/construction-pins.json). Their original authorship and comments are retained. No semantic changes are made here. Compile them using `npm run build:upstream`; the generated JavaScript and declarations are ignored by Git. `npm run verify:construction-upstream` verifies each local Git blob and, with `--online`, checks the original public file at the pinned commit. These snapshots are a reproducible integration dependency, not a new authority or a claim of completed CSE M05–M08 packages.

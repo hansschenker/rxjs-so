@@ -21,3 +21,5 @@ jobs:
       - run: npm run verify
       - run: npm run benchmark:mock
       - run: npm run verify:knowledge-upstream
+      - run: npm run verify:construction-upstream -- --online
+      - run: npm run demo:construction

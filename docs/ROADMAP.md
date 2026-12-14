@@ -12,7 +12,7 @@ OP-01–OP-22 is completed in the preceding workstream. This plan preserves the 
 | SO-04 | Semantic Knowledge Integration | Retrieve relevant RKU, vocabulary and CF context with stable provenance | Validate evidence IDs; limit irrelevant context; separate untrusted data from instructions | Implemented / verified: 170/170 tests, five upstream source hashes and seven extracted RKUs checked |
 | SO-05 | Interpretation Benchmark | Predeclared expected semantics; positive, negative and ambiguous cases; paired A/B harness | Report structural validity, semantic accuracy, ambiguity detection, latency, cost and failure rates with pinned inputs | Implemented / verified: 230/230 tests; 32/32 synthetic trials. Human fixture review and opt-in live run pending |
 | SO-06 | Semantic Diagnostics | Bounded independent review, ordered decision resolution and evidence diagnostics | Required unresolved behavior blocks eligibility; accepted assumptions traceable | Implemented / verified: 303/303 tests (73 new); 32/32 synthetic benchmark trials; independent trusted review required |
-| SO-07 | CSE Integration | Provider-independent interpreter through existing RIL, resolution, RIM, Pipeline Plan and verification | Verified bounded vertical slice from authored intention to lazy workflow; explicit subscription and effects | Planned |
+| SO-07 | CSE Integration | Pinned RIL loader and CSE M01 vocabulary; bounded numeric Pipeline Plan, realization and independent verification | Verified bounded vertical slice from authored intention to lazy workflow; explicit subscription | Implemented; CI gate pending |
 
 ## Benchmark progression
 

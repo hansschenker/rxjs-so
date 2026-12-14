@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-06 reviewed-requirement diagnostic and resolution gate verified (303/303 tests, 32/32 synthetic benchmark trials). Live model benchmark and production authorization remain pending.
+**Date:** 2026-12-14 · **Status:** SO-07 bounded CSE integration prototype implemented; verification recorded in the milestone evidence. Live provider and production authorization remain pending.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
@@ -39,6 +39,7 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 - [SO-04 — Semantic Knowledge Integration](docs/SO-04.md) · [Knowledge pins](knowledge/pins.json) · [Verification](evidence/SO-04.json)
 - [SO-05 — Interpretation Benchmark](docs/SO-05.md) · [Predeclared cases](benchmarks/suite.json) · [Verification](evidence/SO-05.json)
 - [SO-06 — Semantic Diagnostics](docs/SO-06.md) · [Review fixture](fixtures/double-numbers.review.json) · [Verification](evidence/SO-06.json)
+- [SO-07 — CSE Integration](docs/SO-07.md) · [Construction pins](spec/construction-pins.json) · [Verification](evidence/SO-07.json)
 - [Architecture and First Principles](docs/ARCHITECTURE.md)
 - [Schema Design Principles](docs/SCHEMA-DESIGN.md)
 - [SO-01–SO-07 Roadmap](docs/ROADMAP.md)
@@ -70,4 +71,4 @@ python -m pip install -r requirements-dev.txt
 python scripts/verify-jsonschema.py
 ```
 
-The adapter is on-demand and independent per subscription. `npm run verify:provider` checks the HTTP/contract boundary without RxJS when TypeScript is already installed. See [SO-03](docs/SO-03.md) for the full lifecycle verification and opt-in live request. No business workflow is executed.
+The adapter is on-demand and independent per subscription. `npm run verify:provider` checks the HTTP/contract boundary without RxJS when TypeScript is already installed. See [SO-03](docs/SO-03.md) for the full lifecycle verification and opt-in live request. The SO-07 prototype separately exposes a verified lazy numeric workflow; only explicit business subscription executes it. Run `npm run demo:construction` for the synthetic end-to-end example.

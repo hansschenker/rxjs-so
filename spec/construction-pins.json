@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "0.1.0",
+  "rxjsVersion": "7.8.2",
+  "vocabularyCommit": "b3bf982dd375bf14e684d2f0c6307a3de7bcb695",
+  "sources": [
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/index.ts",
+      "blob": "288ef9e742518afcebc8a5c4ce987fdd94110df0",
+      "snapshot": "vendor/ril/src/index.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/vocabulary.ts",
+      "blob": "496218acafb5b70168dc46b195b5827c9edbe2a7",
+      "snapshot": "vendor/ril/src/vocabulary.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/constructors.ts",
+      "blob": "0fb78b3dffbd255fbef603452c654c5105db1691",
+      "snapshot": "vendor/ril/src/constructors.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/grammar.ts",
+      "blob": "d876e2d22b57e6cb60a1fdf4c31f79112ba2ef97",
+      "snapshot": "vendor/ril/src/grammar.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/model.ts",
+      "blob": "cef8ad314f447601108a5c25146d84be42b8515f",
+      "snapshot": "vendor/ril/src/model.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-ril",
+      "revision": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+      "path": "src/validate.ts",
+      "blob": "d2a4951e1b59922eef42591eb0d3b0c7615c0255",
+      "snapshot": "vendor/ril/src/validate.ts"
+    },
+    {
+      "repository": "hansschenker/rxjs-cse",
+      "revision": "1917fcfdc3d73f1b8442b2a5cc4932a5b431b620",
+      "path": "packages/semantic-vocabulary/src/canonical.ts",
+      "blob": "e5303bb228f19646493a8a9ed868ebbb34aa9520",
+      "snapshot": "vendor/cse/packages/semantic-vocabulary/src/canonical.ts"
+    }
+  ]
+}

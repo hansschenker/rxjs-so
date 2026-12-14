@@ -1,0 +1,25 @@
+{
+  "milestone": "SO-07",
+  "date": "2026-12-14",
+  "scope": "RIM v0.2 linear finite-number realization / independent reviewed fixture verification",
+  "upstream": {
+    "ril": "700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe",
+    "cse": "1917fcfdc3d73f1b8442b2a5cc4932a5b431b620",
+    "files": 7
+  },
+  "checks": [
+    {
+      "status": "pending-ci",
+      "commands": [
+        "npm run verify",
+        "npm run benchmark:mock",
+        "npm run verify:knowledge-upstream",
+        "npm run verify:construction-upstream -- --online",
+        "npm run demo:construction"
+      ]
+    }
+  ],
+  "liveProvider": "not-run",
+  "review": "synthetic test identity; not real approval",
+  "scopeLimit": "Local bounded integration prototype; later CSE packages remain planned; no production deployment or generalized proof."
+}
