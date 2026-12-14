@@ -16,10 +16,33 @@
   },
   "checks": [
     {
-      "command": "npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json; npm run verify; npm run verify:knowledge-upstream",
-      "status": "pending-ci"
+      "command": "npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json; npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json; npm run verify; npm run verify:knowledge-upstream",
+      "status": "passed-on-github-actions",
+      "verifiedCommit": "807862edd93e9fd51e48342167fa9b23713eb24d",
+      "typescript": "passed",
+      "wireRegeneration": "unchanged",
+      "catalogRegeneration": "unchanged",
+      "testsPassed": 170,
+      "testsFailed": 0,
+      "testsCancelled": 0,
+      "testsSkipped": 0,
+      "newSO04Tests": 40,
+      "priorTests": 130,
+      "upstreamFilesVerified": 5,
+      "exactRkuRecordsVerified": 7,
+      "pullRequestRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49320642051",
+      "pushRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49320632992",
+      "jobId": 151762636491
     }
   ],
   "liveProvider": "not-run",
-  "semanticAcceptance": "not implemented; candidate only"
+  "semanticAcceptance": "not implemented; candidate only",
+  "doubleNumbersSelection": {
+    "records": 7,
+    "availableCatalogRecords": 12,
+    "serializedUtf8Bytes": 4066,
+    "unmatchedNonbaselineClauseIds": [
+      "produce"
+    ]
+  }
 }

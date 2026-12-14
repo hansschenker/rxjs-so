@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-04 versioned semantic knowledge selection and provenance integration implemented; verification evidence tracked in the milestone record. Live provider admission remains opt-in.
+**Date:** 2026-12-14 · **Status:** SO-04 versioned semantic knowledge selection and provenance integration implemented and verified (170/170 tests; all five upstream source pins verified). Live provider admission remains opt-in.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
