@@ -1,6 +1,6 @@
 import {createContract,type RimCandidate,type Evidence,type InterpretationOutcome,type Node} from './contract.ts';
 import {schemaIssues,type Schema} from './schema.ts';
-import {createKnowledgeSelector,type Limits,type Selected} from './knowledge.ts';
+import {createKnowledgeSelector,type Limits} from './knowledge.ts';
 import {traceKnowledge,type AuthoredInput,type GroundedOutcome,type KnowledgeCitation} from './grounded.ts';
 import {toContext} from './provider.ts';
 import {authoredSnapshot,parseReview,resolveSlots,sameJson,deepFreeze,diagnostic,type ResolutionDiagnostic,type ResolvedSlot,type Choice} from './review.ts';
