@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "0.1.0",
+  "rxjsVersion": "7.8.2",
+  "profile": "linear-workflow",
+  "vocabularyCommit": "b3bf982dd375bf14e684d2f0c6307a3de7bcb695",
+  "sourceRecordCount": 110,
+  "sources": [
+    {
+      "key": "rag",
+      "repository": "hansschenker/rxjs-rag",
+      "revision": "6942914926b797fcd3279b7aefe4100b95f6d58a",
+      "path": "knowledge/rkus.json",
+      "blob": "ebc9fcab05a8363115a23a9aec3dfff51e5e79c8",
+      "snapshot": "knowledge/pinned/rkus.slice.json"
+    },
+    {
+      "key": "vocabulary",
+      "repository": "hansschenker/rxjs-vocabulary",
+      "revision": "b3bf982dd375bf14e684d2f0c6307a3de7bcb695",
+      "path": "README.md",
+      "blob": "3cb74aa0220252870074b28fba7f74faba279925",
+      "snapshot": "knowledge/pinned/vocabulary.md"
+    },
+    {
+      "key": "cf03",
+      "repository": "hansschenker/rxjs-cf",
+      "revision": "b998a76e2cfedd9d2333c9a62cb2ec1c86735e8f",
+      "path": "docs/CF-03-contract.json",
+      "blob": "20d12334868c927daa732844c16905392814707f",
+      "snapshot": "knowledge/pinned/CF-03.json"
+    },
+    {
+      "key": "cf06",
+      "repository": "hansschenker/rxjs-cf",
+      "revision": "b998a76e2cfedd9d2333c9a62cb2ec1c86735e8f",
+      "path": "docs/CF-06-contract.json",
+      "blob": "c710afaeef49e3980ed33d0a1a60c3fea9ad1294",
+      "snapshot": "knowledge/pinned/CF-06.json"
+    },
+    {
+      "key": "rim",
+      "repository": "hansschenker/rxjs-rim",
+      "revision": "70bef22a2fbfa2f6aba8565669f21e73be13f461",
+      "path": "LINEAR-WORKFLOW.md",
+      "blob": "75b4f922bd83dd370d8fd010d2090d3feb3f4d7f",
+      "snapshot": "knowledge/pinned/linear-workflow.md"
+    }
+  ],
+  "selectionPlan": [
+    {
+      "id": "operator.map",
+      "support": "supported",
+      "cues": [
+        "map",
+        "projection",
+        "project",
+        "project each",
+        "transform each",
+        "convert each",
+        "derive each",
+        "double",
+        "multiply each",
+        "one result per input"
+      ]
+    },
+    {
+      "id": "operator.take",
+      "support": "supported",
+      "cues": [
+        "take",
+        "first",
+        "prefix",
+        "leading",
+        "stop after",
+        "fixed count",
+        "at most",
+        "limit to"
+      ]
+    },
+    {
+      "id": "operator.filter",
+      "support": "contrast-only",
+      "cues": [
+        "filter",
+        "predicate",
+        "satisfy",
+        "matches",
+        "matching",
+        "only values",
+        "greater than",
+        "less than",
+        "even",
+        "odd"
+      ]
+    },
+    {
+      "id": "operator.takeLast",
+      "support": "contrast-only",
+      "cues": [
+        "takelast",
+        "last",
+        "suffix",
+        "trailing"
+      ]
+    },
+    {
+      "id": "operator.takeUntil",
+      "support": "contrast-only",
+      "cues": [
+        "takeuntil",
+        "until",
+        "notifier",
+        "control signal",
+        "mouseup",
+        "stop signal"
+      ]
+    },
+    {
+      "id": "operator.switchMap",
+      "support": "contrast-only",
+      "cues": [
+        "switchmap",
+        "only latest",
+        "latest request",
+        "supersede",
+        "cancel previous",
+        "replace previous",
+        "inner observable"
+      ]
+    },
+    {
+      "id": "operator.debounceTime",
+      "support": "contrast-only",
+      "cues": [
+        "debouncetime",
+        "debounce",
+        "silence",
+        "quiet",
+        "quietness",
+        "milliseconds",
+        "ms"
+      ]
+    }
+  ]
+}

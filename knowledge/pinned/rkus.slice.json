@@ -1,0 +1,1723 @@
+[
+  {
+    "id": "operator.map",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project function, no deprecated thisArg; synchronous operator action on each source next.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "map",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Project",
+      "localBehaviorVariant": "Project each value",
+      "fundamentalConcept": "Projection",
+      "canonicalIntention": "Transform each incoming value into a result.",
+      "behavioralDefinition": "For each source next, invoke project(value, zero-based source index) and emit its returned value if the function succeeds. Forward terminal notifications; a thrown projection error terminates the stream.",
+      "parameterization": "Required project(value, index). The deprecated thisArg overload still exists in 7.8.2; prefer a closure. Operator is not deprecated; observable-valued results are not flattened.",
+      "apiIds": [
+        "rxjs/operators:map",
+        "rxjs:map"
+      ],
+      "implementationId": "implementation:map"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Projection",
+        "terms": [
+          "projection",
+          "transform each value",
+          "convert each value",
+          "derive a value",
+          "one result per input",
+          "value processing"
+        ],
+        "meaning": "Transform each incoming value into a result."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "MAP-I01",
+        "phrase": "convert each temperature reading to fahrenheit",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I02",
+        "phrase": "extract the product name from each record",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I03",
+        "phrase": "double every number",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      },
+      {
+        "id": "MAP-I04",
+        "phrase": "transform each value",
+        "qualification": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Temperature telemetry",
+        "businessIntention": "Convert Celsius readings to Fahrenheit",
+        "incoming": "Celsius readings",
+        "expected": "One projected Fahrenheit reading at each input next"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "project",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "not-classified",
+        "higherOrder.activationPolicy": "not-classified",
+        "higherOrder.pendingPolicy": "not-classified",
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified",
+        "feedback.policy": "not-classified",
+        "feedback.stateUpdatePolicy": "not-classified",
+        "grouping.lifetimePolicy": "not-classified",
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "user-function",
+        "projection.outputRole": "ordinary-next-value",
+        "projection.legacyResultSelector": "notApplicable",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Index starts at zero for each subscription; increments per source next. Observable-valued returns remain ordinary values. No scheduling/sharing introduced. Completion profile (0.8.0): Forward normal completion; no extra projection or result is triggered.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.filter",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both act on source next; projection differs from predicate gating."
+      },
+      {
+        "id": "operator.tap",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both normally emit once per source next; projection differs from observation."
+      },
+      {
+        "id": "operator.mapTo",
+        "relationship": "generalizes",
+        "sharedBehavior": "Same strategy with specialized projection parameterization."
+      },
+      {
+        "id": "operator.pluck",
+        "relationship": "generalizes",
+        "sharedBehavior": "Same strategy with specialized projection parameterization."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.filter",
+          "selectWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "selectAlternativeWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.tap",
+          "selectWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "selectAlternativeWhen": "Use when the required observation is a configured notification/lifecycle hook and normal output remains the original value.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.mapTo",
+          "selectWhen": "Transform each incoming value into a result. with arbitrary user projection.",
+          "selectAlternativeWhen": "Emit the same configured value on every source occurrence, without inspecting its payload.",
+          "dimensionId": "projection.mode"
+        },
+        {
+          "neighborId": "operator.pluck",
+          "selectWhen": "Transform each incoming value into a result. with arbitrary user projection.",
+          "selectAlternativeWhen": "Project each source value to the nested property at a fixed path, yielding undefined when traversal cannot continue.",
+          "dimensionId": "projection.mode"
+        }
+      ],
+      "positiveSelectionRule": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+      "exclusionRule": "Use filter for selecting original values, tap for observation, or a flattening strategy when an inner ObservableInput must be subscribed and flattened.",
+      "ambiguityRule": "Is a result computed for every value, are some original values selected, or is an effect performed without replacing the value?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/map.ts",
+        "blob": "fa7305daf15088e8438c8d4fd7262ad3f9b6ac96",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/map.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/map-spec.ts",
+        "blob": "67f43be539d7f57295232560281ef508620026b7",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/map-spec.ts"
+      },
+      "profileOperator": "map",
+      "topologyImplementation": "implementation:map",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Legacy profile is contextual evidence only."
+    }
+  },
+  {
+    "id": "operator.take",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "take",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Take",
+      "localBehaviorVariant": "Take a prefix",
+      "fundamentalConcept": "Count-bounded lifetime",
+      "canonicalIntention": "Retain the first N values and end the connection at the limit.",
+      "behavioralDefinition": "For positive integer N, count each source next, forward at most N values, then complete and release upstream when the limit is reached. Earlier source completion ends normally. N <= 0 returns an empty workflow without connecting to source.",
+      "parameterization": "Required count; finite positive integer in the vector. Nonpositive count completes without subscribing. Infinity, fractional and NaN counts are outside the reviewed vector.",
+      "apiIds": [
+        "rxjs/operators:take",
+        "rxjs:take"
+      ],
+      "implementationId": "implementation:take"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "retain the first n values",
+          "take a fixed number of values",
+          "stop after a specified number of readings",
+          "limit the sequence to a prefix"
+        ],
+        "meaning": "Retain the first N values and end the connection at the limit."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKE-I01",
+        "phrase": "retain the first n values",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I02",
+        "phrase": "take a fixed number of values",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I03",
+        "phrase": "stop after a specified number of readings",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      },
+      {
+        "id": "TAKE-I04",
+        "phrase": "limit the sequence to a prefix",
+        "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Telemetry",
+        "businessIntention": "stop after a specified number of readings",
+        "incoming": "Sensor readings",
+        "expected": "Forward the first N readings as they arrive, then end."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-prefix-count",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "prefix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "not-classified",
+        "higherOrder.activationPolicy": "not-classified",
+        "higherOrder.pendingPolicy": "not-classified",
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified",
+        "feedback.policy": "not-classified",
+        "feedback.stateUpdatePolicy": "not-classified",
+        "grouping.lifetimePolicy": "not-classified",
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "not-classified",
+        "projection.outputRole": "not-classified",
+        "projection.legacyResultSelector": "not-classified",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing. Completion profile (0.8.0): If source completes before the count boundary, complete without filling the missing count. Reaching the count may complete output earlier; nonpositive count skips source connection.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.takeLast",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeUntil",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeWhile",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.skip",
+        "relationship": "complementary value selection; different lifetime policy",
+        "sharedBehavior": "Same boundary mechanism; retain the complementary portion under a common trace, with distinct execution/termination rules."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.takeLast",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Retain the last N values and deliver them after normal completion.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeUntil",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Forward data until an independent control workflow emits a value.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeWhile",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.skip",
+          "selectWhen": "Retain the first N values and end the connection at the limit.",
+          "selectAlternativeWhen": "Discard the first N values, then forward all subsequent values.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Retain the first N values and end the connection at the limit. Finite positive integer N. Forward then complete at N (guard handles reentrant source next). Source completion may occur first. N <= 0 skips subscription; no new scheduler or sharing.",
+      "exclusionRule": "A suffix, notifier boundary, continuation predicate or required nonempty match is needed.",
+      "ambiguityRule": "Is the requested count a prefix or suffix? Must absence be an error?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/take.ts",
+        "blob": "b2054e78b2d4805f01b8f1fa8618ee3e7fe569b9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/take.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/take-spec.ts",
+        "blob": "1f4a36b1b38c7c570be69cc2d4246d9fa0f5d732",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/take-spec.ts"
+      },
+      "profileOperator": "take",
+      "topologyImplementation": "implementation:take",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.filter",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Predicate-based filter, including type guard/Boolean; no deprecated thisArg.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "filter",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "VAL",
+      "strategyId": "VAL.Select",
+      "localBehaviorVariant": "Select predicate matches",
+      "fundamentalConcept": "Selection",
+      "canonicalIntention": "Retain only values that satisfy a predicate.",
+      "behavioralDefinition": "For each source next, evaluate predicate(value, zero-based source index). Forward the original value only on a truthy result. Rejected values do not end the subscription. Complete/error follow the source; predicate throws enter the error path.",
+      "parameterization": "Required predicate; type-guard and Boolean overloads supported. Deprecated thisArg overloads remain in 7.8.2; prefer closure. Operator itself is not deprecated.",
+      "apiIds": [
+        "rxjs/operators:filter",
+        "rxjs:filter"
+      ],
+      "implementationId": "implementation:filter"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Selection",
+        "terms": [
+          "selection",
+          "predicate",
+          "retain matching values",
+          "drop nonmatching values",
+          "filter values",
+          "value processing"
+        ],
+        "meaning": "Retain only values that satisfy a predicate."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "FILTER-I01",
+        "phrase": "retain only available products",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I02",
+        "phrase": "accept only positive readings",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I03",
+        "phrase": "allow only authorized actions",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      },
+      {
+        "id": "FILTER-I04",
+        "phrase": "retain matching values",
+        "qualification": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Product catalog",
+        "businessIntention": "Display only available products",
+        "incoming": "Product records",
+        "expected": "Original available records forwarded at their arrival times"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-matching-source-next",
+        "time.trigger": "source-next",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "propagate",
+        "completion.knowledge": "end-of-input",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "not-classified",
+        "higherOrder.activationPolicy": "not-classified",
+        "higherOrder.pendingPolicy": "not-classified",
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified",
+        "feedback.policy": "not-classified",
+        "feedback.stateUpdatePolicy": "not-classified",
+        "grouping.lifetimePolicy": "not-classified",
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "not-classified",
+        "projection.outputRole": "not-classified",
+        "projection.legacyResultSelector": "not-classified",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Index counts every checked source value, including rejected values, and restarts on each subscription. Type narrowing is a compile-time benefit of type guards, not a replacement value. Completion profile (0.8.0): Forward normal completion; no extra predicate evaluation or value is triggered.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.map",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both act per source next with an index; selection does not project a replacement."
+      },
+      {
+        "id": "operator.ignoreElements",
+        "relationship": "contrast or alternative within related behavior",
+        "sharedBehavior": "Both can suppress values; ignoreElements suppresses every next unconditionally."
+      },
+      {
+        "id": "operator.partition",
+        "relationship": "contrast execution or routing policy",
+        "sharedBehavior": "Distinguish existing connection control or independent branch routing from general behavior."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.map",
+          "selectWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "selectAlternativeWhen": "Use when each source next should be projected to one result; domain logic is supplied in project, not the operator.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.ignoreElements",
+          "selectWhen": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+          "selectAlternativeWhen": "Use when no downstream next should be emitted but the source must still be subscribed and its terminal outcome retained.",
+          "dimensionId": "value.emissionPolicy"
+        }
+      ],
+      "positiveSelectionRule": "Use when the original values that satisfy a predicate should continue, with no early completion on rejection.",
+      "exclusionRule": "Do not choose when a replacement value must be produced, when a rejected value must terminate the stream, or when all values must be suppressed regardless of predicate.",
+      "ambiguityRule": "Is rejection a drop or an early termination? Should the accepted value remain unchanged or be projected?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/filter.ts",
+        "blob": "ccc1dec43b5e1f5e141c40cf92d7c77de9d713a9",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/filter.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/filter-spec.ts",
+        "blob": "5eb797fade21363b086b2f3765f5d22d158cae10",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/filter-spec.ts"
+      },
+      "profileOperator": "filter",
+      "topologyImplementation": "implementation:filter",
+      "validationNote": "Pinned implementation and upstream test cases reviewed. Runtime tests authored but not executed: npm registry DNS unavailable. Legacy profile is contextual evidence only."
+    }
+  },
+  {
+    "id": "operator.takeLast",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Finite positive integer count; nonpositive short-circuit separately documented.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "takeLast",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Take",
+      "localBehaviorVariant": "Take a suffix",
+      "fundamentalConcept": "Completion-dependent suffix",
+      "canonicalIntention": "Retain the last N values and deliver them after normal completion.",
+      "behavioralDefinition": "For positive integer N, store incoming values in a bounded FIFO, evict oldest values beyond N. On normal source completion, emit the retained suffix in original order and complete. Error or downstream cancellation discards the buffer; N <= 0 returns empty without connecting.",
+      "parameterization": "Required count; finite positive integer in the vector. Nonpositive count skips subscription. Infinite or nonintegral counts outside reviewed vector.",
+      "apiIds": [
+        "rxjs/operators:takeLast",
+        "rxjs:takeLast"
+      ],
+      "implementationId": "implementation:takeLast"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "retain the last n values",
+          "take a fixed number of final values",
+          "collect the final readings",
+          "emit the suffix after completion"
+        ],
+        "meaning": "Retain the last N values and deliver them after normal completion."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKELAST-I01",
+        "phrase": "retain the last n values",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I02",
+        "phrase": "take a fixed number of final values",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I03",
+        "phrase": "collect the final readings",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      },
+      {
+        "id": "TAKELAST-I04",
+        "phrase": "emit the suffix after completion",
+        "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Batch telemetry",
+        "businessIntention": "collect the final readings",
+        "incoming": "Finite sensor log",
+        "expected": "At completion deliver up to N final readings in arrival order."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "on-source-complete",
+        "time.trigger": "source-next-and-complete",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "suffix-count",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "emit-retained-suffix-and-complete",
+        "completion.knowledge": "final-suffix",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "not-classified",
+        "higherOrder.activationPolicy": "not-classified",
+        "higherOrder.pendingPolicy": "not-classified",
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified",
+        "feedback.policy": "not-classified",
+        "feedback.stateUpdatePolicy": "not-classified",
+        "grouping.lifetimePolicy": "not-classified",
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "not-classified",
+        "projection.outputRole": "not-classified",
+        "projection.legacyResultSelector": "not-classified",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription. Completion profile (0.8.0): Completion establishes the final suffix; emit the retained values in order then complete. Empty input has no suffix values. Nonpositive count skips source connection; error/cancellation do not flush.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.reduce",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.skipLast",
+        "relationship": "complementary value selection; different lifetime policy",
+        "sharedBehavior": "Same boundary mechanism; retain the complementary portion under a common trace, with distinct execution/termination rules."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.reduce",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Emit an accumulated summary rather than the retained original values.",
+          "dimensionId": "value.action"
+        },
+        {
+          "neighborId": "operator.skipLast",
+          "selectWhen": "Retain the last N values and deliver them after normal completion.",
+          "selectAlternativeWhen": "Exclude the last N values while delivering earlier values as soon as they are known not to belong to that suffix.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Retain the last N values and deliver them after normal completion. Finite positive integer N. Retains at most N values, not an output array. Non-completing source gives no suffix. Source error or downstream cancellation gives no retained result. N <= 0 skips subscription.",
+      "exclusionRule": "Values must arrive immediately, or work must end when N values arrive.",
+      "ambiguityRule": "Is the source guaranteed to complete, and is delayed delivery acceptable?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/takeLast.ts",
+        "blob": "972d147062c5fb1aa33222028fbe6e0f3700e563",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeLast.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/takeLast-spec.ts",
+        "blob": "64c661f618ab2f064180ec5c3b66a31bd00c69fc",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeLast-spec.ts"
+      },
+      "profileOperator": "takeLast",
+      "topologyImplementation": "implementation:takeLast",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.takeUntil",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard notifier input; no implicit scheduler or sharing; notifier connected first.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "takeUntil",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation",
+        "topology:Combination"
+      ],
+      "familyId": "LIF",
+      "strategyId": "LIF.Terminate",
+      "localBehaviorVariant": "Take until a signal",
+      "fundamentalConcept": "External termination signal",
+      "canonicalIntention": "Forward data until an independent control workflow emits a value.",
+      "behavioralDefinition": "Connect notifier before data source. First notifier next completes the output and tears down both connections. Notifier completion without next does not stop data; notifier error fails output. A synchronous notifier next or error prevents the data source connection. Source completion or failure also closes notifier.",
+      "parameterization": "Required notifier (ObservableInput); payload irrelevant, next is the boundary. Completion without next is ignored.",
+      "apiIds": [
+        "rxjs/operators:takeUntil",
+        "rxjs:takeUntil"
+      ],
+      "implementationId": "implementation:takeUntil"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Boundary and selection",
+        "terms": [
+          "stop when a control signal arrives",
+          "retain values until a notifier emits",
+          "end collection when stop is clicked",
+          "terminate on external notification"
+        ],
+        "meaning": "Forward data until an independent control workflow emits a value."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "TAKEUNTIL-I01",
+        "phrase": "stop when a control signal arrives",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I02",
+        "phrase": "retain values until a notifier emits",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I03",
+        "phrase": "end collection when stop is clicked",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      },
+      {
+        "id": "TAKEUNTIL-I04",
+        "phrase": "terminate on external notification",
+        "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "UI lifecycle",
+        "businessIntention": "end collection when stop is clicked",
+        "incoming": "Pointer events and stop signal",
+        "expected": "Forward pointer events until first stop signal."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": false,
+        "value.emissionPolicy": "per-source-next",
+        "time.trigger": "source-and-notifier",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "notApplicable",
+        "termination.completionPolicy": "source-or-notifier-next",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "select",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "notifier-next",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "data-and-control",
+        "completion.condition": "data-completes-control-completion-ignored",
+        "completion.action": "propagate-and-release-control",
+        "completion.knowledge": "data-ended-not-control-trigger",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "not-classified",
+        "higherOrder.activationPolicy": "not-classified",
+        "higherOrder.pendingPolicy": "not-classified",
+        "coordination.readinessPolicy": "not-classified",
+        "coordination.triggerPolicy": "not-classified",
+        "coordination.valueRetention": "not-classified",
+        "coordination.subscriptionPolicy": "not-classified",
+        "coordination.inputSetPolicy": "not-classified",
+        "feedback.policy": "not-classified",
+        "feedback.stateUpdatePolicy": "not-classified",
+        "grouping.lifetimePolicy": "not-classified",
+        "grouping.connectorPolicy": "not-classified",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "not-classified",
+        "projection.outputRole": "not-classified",
+        "projection.legacyResultSelector": "not-classified",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected. Completion profile (0.8.0): Source completion completes output and releases an active notifier. A notifier's completion without next does not terminate the data source. Notifier next is the separate stop event.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.take",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.takeWhile",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.first",
+        "relationship": "contrast or alternative selection/lifetime policy",
+        "sharedBehavior": "Select values or determine a sequence boundary; distinguish retained portion, release condition and empty behavior."
+      },
+      {
+        "id": "operator.skipUntil",
+        "relationship": "complementary value selection; different lifetime policy",
+        "sharedBehavior": "Same boundary mechanism; retain the complementary portion under a common trace, with distinct execution/termination rules."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.take",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Retain the first N values and end the connection at the limit.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.takeWhile",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Forward the initial contiguous run of values satisfying a continuation condition.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.first",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Find the first eligible value, requiring a result on normal completion unless a default is supplied.",
+          "dimensionId": "boundary.control"
+        },
+        {
+          "neighborId": "operator.skipUntil",
+          "selectWhen": "Forward data until an independent control workflow emits a value.",
+          "selectAlternativeWhen": "Discard data until an independent control workflow emits its first value, then forward subsequent data.",
+          "dimensionId": "boundary.control"
+        }
+      ],
+      "positiveSelectionRule": "Forward data until an independent control workflow emits a value. One data input plus one control input; no retained semantic accumulator beyond connection state. Notifier next completes regardless of value; notifier error propagates; notifier completion alone ignored. Source may never be connected.",
+      "exclusionRule": "Stop is determined only by value count or a predicate on source data.",
+      "ambiguityRule": "Does the control stream emit a value, complete empty, or fail? Which signal should end execution?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/takeUntil.ts",
+        "blob": "177141d3563c061aebbb4dba5cbfca26baa43442",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/takeUntil.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/takeUntil-spec.ts",
+        "blob": "9859417ee05b585bf6362350143cf1dbdda06e3f",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/takeUntil-spec.ts"
+      },
+      "profileOperator": "takeUntil",
+      "topologyImplementation": "implementation:takeUntil",
+      "validationNote": "Pinned implementation inspected and upstream test cases reviewed; scoped OP-02 runtime tests authored. CI verification pending at authoring. Legacy profile contextual only."
+    }
+  },
+  {
+    "id": "operator.switchMap",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Standard project form; no deprecated resultSelector",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "switchMap",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Dynamic Expansion",
+        "topology:Flattening"
+      ],
+      "familyId": "CON",
+      "strategyId": "CON.Latest",
+      "localBehaviorVariant": "Only latest",
+      "fundamentalConcept": "Supersession",
+      "canonicalIntention": "A new outer value supersedes the previously active inner subscription.",
+      "behavioralDefinition": "Unsubscribe the previous inner before projecting and connecting the new inner. Forward only the active inner's values.",
+      "parameterization": "project required; deprecated result selector excluded.",
+      "apiIds": [
+        "rxjs/operators:switchMap",
+        "rxjs:switchMap"
+      ],
+      "implementationId": "implementation:switchMap"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Supersession",
+        "terms": [
+          "latest",
+          "supersede",
+          "replace",
+          "cancel previous",
+          "cancel active",
+          "freshness",
+          "inner observable",
+          "flatten",
+          "process requests"
+        ],
+        "meaning": "A new outer value supersedes the previously active inner subscription."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "SWITCHMAP-I01",
+        "phrase": "cancel the previous request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I02",
+        "phrase": "only keep the latest request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I03",
+        "phrase": "new process supersedes the previous process",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I04",
+        "phrase": "replace the currently active operation",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I05",
+        "phrase": "only process the latest search request",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      },
+      {
+        "id": "SWITCHMAP-I06",
+        "phrase": "cancel previous inner subscription",
+        "qualification": "Use when a new outer event must supersede the active inner subscription."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Live search",
+        "businessIntention": "Display results for latest query",
+        "incoming": "Search terms",
+        "expected": "Supersede previous query subscription"
+      },
+      {
+        "domain": "Navigation",
+        "businessIntention": "Load the latest selected item",
+        "incoming": "Selected IDs",
+        "expected": "Stop delivery from superseded inner subscriptions"
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "per-inner-next",
+        "time.trigger": "source-and-inner",
+        "time.introducesScheduling": false,
+        "concurrency.innerPolicy": "only-latest",
+        "cancellation.policy": "supersede-inner-on-source-next",
+        "termination.completionPolicy": "source-and-inners-drained",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "flatten-inner",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "not-classified",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "not-classified",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "not-classified",
+        "completion.origin": "outer-and-inner",
+        "completion.condition": "inner-completion-or-outer-completion-with-drain-check",
+        "completion.action": "clear-active-inner-and-check-drain",
+        "completion.knowledge": "work-finished-or-outer-ended",
+        "boundary.introductionPolicy": "not-classified",
+        "time.deadlinePolicy": "not-classified",
+        "time.deadlineOutcome": "not-classified",
+        "diagnostics.timeoutLastValue": "not-classified",
+        "higherOrder.inputForm": "outer-values-with-project",
+        "higherOrder.activationPolicy": "replace-active-on-arrival",
+        "higherOrder.pendingPolicy": "supersede-no-queue",
+        "coordination.readinessPolicy": "per-inner-next-no-global-barrier",
+        "coordination.triggerPolicy": "any-admitted-inner-next",
+        "coordination.valueRetention": "no-payload-buffer",
+        "coordination.subscriptionPolicy": "dynamic-admission",
+        "coordination.inputSetPolicy": "arrivals-over-time",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "not-classified",
+        "boundary.openingPolicy": "not-classified",
+        "boundary.closingPolicy": "not-classified",
+        "boundary.membershipPolicy": "not-classified",
+        "boundary.emptySegmentPolicy": "not-classified",
+        "windowing.cancellationPolicy": "not-classified",
+        "temporal.controlForm": "not-classified",
+        "temporal.startPolicy": "not-classified",
+        "temporal.activeArrivalPolicy": "not-classified",
+        "temporal.releasePolicy": "not-classified",
+        "temporal.controlCompletionPolicy": "not-classified",
+        "temporal.behavior": "not-classified",
+        "temporal.pendingPolicy": "not-classified",
+        "sensitivity.value": "not-classified",
+        "sensitivity.time": "not-classified",
+        "preservation.occurrences": "not-classified",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "user-function",
+        "projection.outputRole": "inner-input-to-connect",
+        "projection.legacyResultSelector": "legacy-optional-excluded-from-default-vector",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Unsubscription prevents subsequent delivery through that inner. Physical cancellation depends on the source teardown; writes may have already taken effect. Completion profile (0.8.0): Outer completion waits for the current active inner, if any. Normal completion of that inner clears the active reference and permits output completion when outer is complete. Supersession is unsubscription, not inner completion; it does not establish successful finality of the replaced work. Higher-order profile (0.10.0): project is invoked at admission; the previous inner is unsubscribed before invoking project.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.mergeMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.concatMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.exhaustMap",
+        "relationship": "alternative strategy or behavior variant",
+        "sharedBehavior": "Project outer values to inner ObservableInputs and flatten emissions"
+      },
+      {
+        "id": "operator.raceWith",
+        "relationship": "contrast temporal measurement, delivery, connection or source-selection policy",
+        "sharedBehavior": "Compare explicit timing responsibility, occurrence preservation, termination and cancellation."
+      },
+      {
+        "id": "operator.switchMapTo",
+        "relationship": "generalizes",
+        "sharedBehavior": "Same strategy with specialized projection parameterization."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.mergeMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when overlapping inner subscriptions are permitted; finite capacity may queue.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.concatMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when all accepted outer values should be processed serially in arrival order.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.exhaustMap",
+          "selectWhen": "Use when a new outer event must supersede the active inner subscription.",
+          "selectAlternativeWhen": "Use when existing work is retained and new outer values must be discarded while busy.",
+          "dimensionId": "concurrency.innerPolicy"
+        },
+        {
+          "neighborId": "operator.raceWith",
+          "selectWhen": "A new outer value supersedes the previously active inner subscription.",
+          "selectAlternativeWhen": "Race a fixed set of sources and mirror the first source to notify, without switching later.",
+          "dimensionId": "temporal.behavior"
+        },
+        {
+          "neighborId": "operator.switchMapTo",
+          "selectWhen": "A new outer value supersedes the previously active inner subscription. with arbitrary user projection.",
+          "selectAlternativeWhen": "On each outer trigger replace the active subscription with a new subscription to the same inner description.",
+          "dimensionId": "projection.mode"
+        }
+      ],
+      "positiveSelectionRule": "Use when a new outer event must supersede the active inner subscription.",
+      "exclusionRule": "All accepted operations must finish, be queued, or new events must be ignored while busy.",
+      "ambiguityRule": "Does latest mean cancel the active subscription or merely display the latest result? Is physical abort required?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/switchMap-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/switchMap.ts",
+        "blob": "0ded7ba9fd788249045b40abd6aa5b61f2bfc703",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/switchMap-spec.ts",
+      "profileOperator": "switchMap",
+      "topologyImplementation": "implementation:switchMap",
+      "validationNote": "Pinned operator implementation inspected; upstream tests linked, not executed in this session. Curated behavioral scope, not complete formal verification."
+    }
+  },
+  {
+    "id": "operator.debounceTime",
+    "rxjsVersion": "7.8.2",
+    "schemaVersion": "0.2.0",
+    "dimensionRegistryVersion": "0.24.0",
+    "validationStatus": "reviewed",
+    "scope": "Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse.",
+    "template": {
+      "repository": "hansschenker/rxjs-ops",
+      "ref": "85c8649876f50bce1304187245bea064693fd314",
+      "path": "templates/operator-semantic-template.md",
+      "blob": "dbd24d38179a4a2bbf1fbb4547c41c7d0fdc5193",
+      "url": "https://github.com/hansschenker/rxjs-ops/blob/85c8649876f50bce1304187245bea064693fd314/templates/operator-semantic-template.md"
+    },
+    "semanticIdentity": {
+      "operator": "debounceTime",
+      "externalTopology": "1 → 1",
+      "topologyIds": [
+        "topology:Transformation"
+      ],
+      "familyId": "TIM",
+      "strategyId": "TIM.Quiet",
+      "localBehaviorVariant": "Release the latest value after fixed silence",
+      "fundamentalConcept": "Scheduler-based moving quiet deadline",
+      "canonicalIntention": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+      "behavioralDefinition": "Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival.",
+      "parameterization": "dueTime positive finite duration, scheduler defaults asyncScheduler. No selected user Control Source. Zero/negative/nonfinite duration, synchronous custom schedulers and reentrant delivery outside reviewed scope.",
+      "apiIds": [
+        "rxjs/operators:debounceTime",
+        "rxjs:debounceTime"
+      ],
+      "implementationId": "implementation:debounceTime"
+    },
+    "semanticVocabulary": [
+      {
+        "cluster": "Temporal gating",
+        "terms": [
+          "release the latest value after fixed silence",
+          "wait for quiet time after the latest arrival",
+          "debounce rapid data arrivals by a fixed duration"
+        ],
+        "meaning": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next."
+      }
+    ],
+    "semanticIntentions": [
+      {
+        "id": "DEBOUNCETIME-I01",
+        "phrase": "release the latest value after fixed silence",
+        "qualification": "Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival. Scope: Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse. Completion profile (0.15.0): Normal source complete flushes any pending latest regardless of remaining time. Scheduled expiry is a task, not an incoming complete notification."
+      },
+      {
+        "id": "DEBOUNCETIME-I02",
+        "phrase": "wait for quiet time after the latest arrival",
+        "qualification": "Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival. Scope: Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse. Completion profile (0.15.0): Normal source complete flushes any pending latest regardless of remaining time. Scheduled expiry is a task, not an incoming complete notification."
+      },
+      {
+        "id": "DEBOUNCETIME-I03",
+        "phrase": "debounce rapid data arrivals by a fixed duration",
+        "qualification": "Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival. Scope: Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse. Completion profile (0.15.0): Normal source complete flushes any pending latest regardless of remaining time. Scheduled expiry is a task, not an incoming complete notification."
+      }
+    ],
+    "domainExamples": [
+      {
+        "domain": "Live search",
+        "businessIntention": "release the latest value after fixed silence",
+        "incoming": "Rapid query text changes",
+        "expected": "Latest value emits after a configured quiet duration, or immediately if source completes normally with a pending value."
+      }
+    ],
+    "semanticVector": {
+      "values": {
+        "state.retainsInternalState": true,
+        "value.emissionPolicy": "latest-on-quiet-expiry-or-source-complete",
+        "time.trigger": "data-and-scheduled-quiet-deadline",
+        "time.introducesScheduling": true,
+        "concurrency.innerPolicy": "notApplicable",
+        "cancellation.policy": "no-supersession",
+        "termination.completionPolicy": "source-completion",
+        "termination.errorPolicy": "propagate-and-teardown",
+        "sharing.introducesSharing": false,
+        "sharing.replayPolicy": "none-introduced",
+        "lifetime.subscriptionScope": "per-subscription",
+        "value.action": "gate-temporal-values",
+        "observation.hookPolicy": "none-introduced",
+        "boundary.control": "not-classified",
+        "state.memoryPolicy": "pending-latest-and-last-time-task",
+        "comparison.policy": "not-classified",
+        "comparison.lengthAgreement": "notApplicable",
+        "selection.decisionPolicy": "not-classified",
+        "selection.resultShape": "not-classified",
+        "selection.absencePolicy": "not-classified",
+        "selection.excessPolicy": "not-classified",
+        "aggregation.operation": "not-classified",
+        "aggregation.initialization": "not-classified",
+        "aggregation.emptyOutcome": "not-classified",
+        "aggregation.resultShape": "not-classified",
+        "aggregation.releasePolicy": "not-classified",
+        "comparison.tiePolicy": "notApplicable",
+        "completion.origin": "data-source",
+        "completion.condition": "source-completes",
+        "completion.action": "flush-pending-latest-and-complete",
+        "completion.knowledge": "data-ended-final-pending-value",
+        "boundary.introductionPolicy": "none-in-default-scope",
+        "time.deadlinePolicy": "notApplicable",
+        "time.deadlineOutcome": "notApplicable",
+        "diagnostics.timeoutLastValue": "notApplicable",
+        "higherOrder.inputForm": "notApplicable",
+        "higherOrder.activationPolicy": "notApplicable",
+        "higherOrder.pendingPolicy": "notApplicable",
+        "coordination.readinessPolicy": "notApplicable",
+        "coordination.triggerPolicy": "notApplicable",
+        "coordination.valueRetention": "notApplicable",
+        "coordination.subscriptionPolicy": "notApplicable",
+        "coordination.inputSetPolicy": "notApplicable",
+        "feedback.policy": "none",
+        "feedback.stateUpdatePolicy": "no-feedback-state",
+        "grouping.lifetimePolicy": "notApplicable",
+        "grouping.connectorPolicy": "notApplicable",
+        "buffering.openPolicy": "not-classified",
+        "buffering.releasePolicy": "not-classified",
+        "buffering.membershipPolicy": "not-classified",
+        "buffering.emptyPolicy": "not-classified",
+        "boundary.segmentForm": "notApplicable",
+        "boundary.openingPolicy": "notApplicable",
+        "boundary.closingPolicy": "notApplicable",
+        "boundary.membershipPolicy": "notApplicable",
+        "boundary.emptySegmentPolicy": "notApplicable",
+        "windowing.cancellationPolicy": "notApplicable",
+        "temporal.controlForm": "fixed-scheduled-duration",
+        "temporal.startPolicy": "quiet-boundary-from-each-data-next",
+        "temporal.activeArrivalPolicy": "replace-latest-and-renew-quiet-boundary",
+        "temporal.releasePolicy": "latest-on-quiet-boundary-or-data-complete",
+        "temporal.controlCompletionPolicy": "scheduled-expiry-not-completion-trigger",
+        "temporal.behavior": "gating",
+        "temporal.pendingPolicy": "single-latest-slot",
+        "sensitivity.value": "no",
+        "sensitivity.time": "yes",
+        "preservation.occurrences": "potentially-lossy",
+        "time.measurementPolicy": "not-classified",
+        "scheduling.target": "not-classified",
+        "recovery.trigger": "not-classified",
+        "recovery.target": "not-classified",
+        "recovery.permission": "not-classified",
+        "recovery.budget": "not-classified",
+        "sharing.scope": "not-classified",
+        "sharing.connectorPolicy": "not-classified",
+        "sharing.activationPolicy": "not-classified",
+        "sharing.zeroConsumerPolicy": "not-classified",
+        "sharing.errorResetPolicy": "not-classified",
+        "sharing.completionResetPolicy": "not-classified",
+        "protocol.representationPolicy": "not-classified",
+        "projection.mode": "not-classified",
+        "projection.outputRole": "not-classified",
+        "projection.legacyResultSelector": "not-classified",
+        "coordination.apiParameterization": "not-classified"
+      },
+      "qualification": "Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival. Scope: Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse. Completion profile (0.15.0): Normal source complete flushes any pending latest regardless of remaining time. Scheduled expiry is a task, not an incoming complete notification.",
+      "registryVersion": "0.24.0"
+    },
+    "semanticNeighbors": [
+      {
+        "id": "operator.debounce",
+        "relationship": "contrast control origin, renewal or emission policy",
+        "sharedBehavior": "Compare duration initiation, busy arrivals, release triggers, control completion and termination."
+      },
+      {
+        "id": "operator.throttleTime",
+        "relationship": "contrast control origin, renewal or emission policy",
+        "sharedBehavior": "Compare duration initiation, busy arrivals, release triggers, control completion and termination."
+      },
+      {
+        "id": "operator.audit",
+        "relationship": "contrast control origin, renewal or emission policy",
+        "sharedBehavior": "Compare duration initiation, busy arrivals, release triggers, control completion and termination."
+      },
+      {
+        "id": "operator.auditTime",
+        "relationship": "contrast temporal activation, pending state or release policy",
+        "sharedBehavior": "Compare control activation, release permission, occurrence preservation, completion and cancellation."
+      },
+      {
+        "id": "operator.sampleTime",
+        "relationship": "contrast temporal activation, pending state or release policy",
+        "sharedBehavior": "Compare control activation, release permission, occurrence preservation, completion and cancellation."
+      },
+      {
+        "id": "operator.delay",
+        "relationship": "contrast temporal activation, pending state or release policy",
+        "sharedBehavior": "Compare control activation, release permission, occurrence preservation, completion and cancellation."
+      }
+    ],
+    "semanticDiscriminators": {
+      "comparisons": [
+        {
+          "neighborId": "operator.debounce",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "Retain the latest incoming value and release it when its newly selected duration input emits, unless a newer data value supersedes it first.",
+          "dimensionId": "temporal.controlForm"
+        },
+        {
+          "neighborId": "operator.throttleTime",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "In the default configuration emit the first idle value immediately, then suppress subsequent values during a configured scheduled duration.",
+          "dimensionId": "temporal.releasePolicy"
+        },
+        {
+          "neighborId": "operator.audit",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "Start a selected duration on the first idle data value, remember the latest arrival during that interval and release it on the first duration next.",
+          "dimensionId": "temporal.releasePolicy"
+        },
+        {
+          "neighborId": "operator.auditTime",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "Start a fixed duration when idle, retain the latest arriving value, and release it at that interval's scheduled end.",
+          "dimensionId": "temporal.startPolicy"
+        },
+        {
+          "neighborId": "operator.sampleTime",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "At each periodic tick, emit the latest unsampled Data Source occurrence if one exists.",
+          "dimensionId": "temporal.controlForm"
+        },
+        {
+          "neighborId": "operator.delay",
+          "selectWhen": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next.",
+          "selectAlternativeWhen": "Retain every source occurrence until its scheduled release, without suppressing arrivals because another occurrence is waiting.",
+          "dimensionId": "temporal.behavior"
+        }
+      ],
+      "positiveSelectionRule": "Retain the latest incoming value and release it once the configured quiet duration has elapsed since the last observed next. Remember last value and scheduler.now() of each data next. The first pending value schedules a task; subsequent data next updates value and lastTime without necessarily canceling/rescheduling that task immediately. When task runs, compare scheduler.now() with lastTime + dueTime; if early, reschedule for the remaining delay, else clear task/state and emit latest. Normal source completion immediately flushes pending latest and completes, canceling scheduled task even before due time. Source error/cancel discards pending and releases scheduled work. No implicit sharing. Same-frame deadline/next order depends on scheduler queue; finite positive dueTime and ordinary async/virtual scheduler scoped. Semantic quiet-boundary renewal does not imply a fresh scheduled task on every arrival. Scope: Ordinary non-reentrant delivery; positive finite dueTime with standard async/virtual scheduler. Logical deadline renewal distinguished from physical scheduler action reuse. Completion profile (0.15.0): Normal source complete flushes any pending latest regardless of remaining time. Scheduled expiry is a task, not an incoming complete notification.",
+      "exclusionRule": "Need fixed windows from first arrival, emit immediately then suppress, external selector, or deliver all values after individual delays.",
+      "ambiguityRule": "How much silence is required, which scheduler governs time, and should normal completion flush early?",
+      "verificationReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/debounceTime-spec.ts"
+    },
+    "evidence": {
+      "implementation": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "src/internal/operators/debounceTime.ts",
+        "blob": "0992bce226a034b641834234f93e26c8f30289ef",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/debounceTime.ts"
+      },
+      "upstreamTestReference": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/debounceTime-spec.ts",
+      "upstreamTest": {
+        "repository": "ReactiveX/rxjs",
+        "ref": "7.8.2",
+        "path": "spec/operators/debounceTime-spec.ts",
+        "blob": "b15a578d9feb6672bf6eefa0c7c0100021edfa8c",
+        "url": "https://github.com/ReactiveX/rxjs/blob/7.8.2/spec/operators/debounceTime-spec.ts"
+      },
+      "profileOperator": "debounceTime",
+      "topologyImplementation": "implementation:debounceTime",
+      "validationNote": "Pinned RxJS 7.8.2 implementation and upstream test scenarios inspected; scoped OP-13 tests authored. CI pending at authoring; legacy fingerprint contextual only."
+    }
+  }
+]

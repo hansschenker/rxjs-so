@@ -1,0 +1,25 @@
+{
+  "milestone": "SO-04",
+  "date": "2026-12-14",
+  "scope": "RIM v0.2 / SO-02 wire v0.1.0 / pinned knowledge catalog v0.1.0",
+  "sourceAudit": {
+    "canonicalRim": "70bef22a2fbfa2f6aba8565669f21e73be13f461",
+    "ragRevision": "6942914926b797fcd3279b7aefe4100b95f6d58a",
+    "ragRecordsObserved": 110,
+    "extractedRecords": 7,
+    "catalogRecords": 12,
+    "baseline": 3,
+    "vocabulary": 2,
+    "supportedRku": 2,
+    "contrastOnlyRku": 5,
+    "upstreamBlobIdentities": "All five source blob identifiers verified via GitHub connector; four full snapshots match source Git blob hashes; derived RAG slice Git blob c25d0a7b1732dcc3a276487490b0ec074bcd8207"
+  },
+  "checks": [
+    {
+      "command": "npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json; npm run verify; npm run verify:knowledge-upstream",
+      "status": "pending-ci"
+    }
+  ],
+  "liveProvider": "not-run",
+  "semanticAcceptance": "not implemented; candidate only"
+}

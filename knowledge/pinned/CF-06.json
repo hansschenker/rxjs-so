@@ -1,0 +1,90 @@
+{
+  "id": "CF-06",
+  "version": "0.1.0",
+  "target": "rxjs@7.8.2",
+  "status": "candidate-not-adopted",
+  "foundations": [
+    {
+      "id": "CF-01",
+      "contract": "CF-01-contract.json",
+      "responsibility": "causal agreement, consistency and progress as separate obligations"
+    },
+    {
+      "id": "CF-02",
+      "contract": "CF-02-contract.json",
+      "responsibility": "admissible composition and conditional law eligibility"
+    },
+    {
+      "id": "CF-03",
+      "contract": "CF-03-contract.json",
+      "responsibility": "ownership, runtime graph, dispatch, resources and explicit lifecycle"
+    },
+    {
+      "id": "CF-04",
+      "contract": "CF-04-contract.json",
+      "responsibility": "feedback boundaries, invariant and conditional progress assumptions"
+    },
+    {
+      "id": "CF-05",
+      "contract": "CF-05-contract.json",
+      "responsibility": "observation contract, trace relation, refinement and contextual limits"
+    }
+  ],
+  "correctness": {
+    "relation": "for every allowed environment, non-vacuously enabled implementation behaviors refine allowed specification observations and satisfy independent obligations",
+    "assumeGuarantee": "explicit A implies G; assumptions evidenced, not silently asserted as universal",
+    "safety": "finite bad prefix can witness violation when admissible and evidence valid",
+    "progress": "bounded response checked over declared trigger/deadline; unbounded liveness requires a separate proof or complete model with fairness and progress assumptions",
+    "coverage": "all declared deterministic scenario records and obligations required; no universal coverage certification",
+    "acceptance": "separate implementation evidence, conceptual gate and deployment authorization"
+  },
+  "verifier": {
+    "input": "reviewed typed finite contract, candidate identity, exactly one trace capture per required case with confirmed assumption references",
+    "result": [
+      "passed-declared-checks",
+      "rejected",
+      "inconclusive"
+    ],
+    "precedence": "admissible witnessed failure rejects even if other cases incomplete; missing/invalid identity or unusable evidence inconclusive; no empty suite passes",
+    "obligations": [
+      "allowed-traces",
+      "next-count",
+      "response",
+      "terminal",
+      "connections",
+      "effect-count",
+      "same-revision"
+    ],
+    "scope": "CF-05 normalized scalar captures, finite inclusive logical time, explicit named external trigger observed before response; declared assumptions and capture authenticity require independent review"
+  },
+  "evidenceKinds": [
+    "literal scenario",
+    "native virtual-time test",
+    "bounded model exploration",
+    "property/model comparison",
+    "conditional mathematical argument",
+    "machine-checked proof (not supplied)"
+  ],
+  "obligations": [
+    "CF06-V01",
+    "CF06-V02",
+    "CF06-V03",
+    "CF06-V04",
+    "CF06-V05",
+    "CF06-V06",
+    "CF06-V07",
+    "CF06-V08",
+    "CF06-V09",
+    "CF06-V10"
+  ],
+  "excluded": [
+    "automatic translation of arbitrary business language",
+    "universal proof",
+    "unbounded liveness from finite capture",
+    "authentication of external evidence",
+    "arbitrary code verification",
+    "complete nondeterministic enumeration",
+    "deployment or schema adoption",
+    "physical cancellation guarantee"
+  ]
+}
