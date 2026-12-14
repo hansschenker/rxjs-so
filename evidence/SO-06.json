@@ -1,0 +1,50 @@
+{
+  "milestone": "SO-06",
+  "date": "2026-12-14",
+  "scope": "RIM v0.2 / review-driven local diagnostic gate",
+  "checks": [
+    {
+      "status": "passed",
+      "verifiedCommit": "048481cfb3014ffc8f3a79aa623729a8eb150145",
+      "commands": [
+        "npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json",
+        "npm run generate:knowledge && git diff --exit-code -- knowledge/catalog.json",
+        "npm run verify",
+        "npm run benchmark:mock",
+        "npm run verify:knowledge-upstream"
+      ],
+      "tests": {
+        "total": 303,
+        "passed": 303,
+        "failed": 0,
+        "skipped": 0,
+        "newSO06": 73
+      },
+      "syntheticBenchmark": {
+        "planned": 32,
+        "observed": 32,
+        "baselineStrictPasses": 16,
+        "groundedStrictPasses": 16,
+        "bothPassPairs": 16,
+        "liveModel": false
+      },
+      "pinnedUpstreamChecks": 5,
+      "ci": {
+        "push": "https://github.com/hansschenker/rxjs-so/actions/runs/49326822398",
+        "pullRequest": "https://github.com/hansschenker/rxjs-so/actions/runs/49326843146"
+      }
+    },
+    {
+      "status": "corrected",
+      "initialCommit": "ac6e59f5a96e6ef6b71cbefa15df8d2630f9294f",
+      "issue": "TS6133 unused Selected import",
+      "correctedCommit": "048481cfb3014ffc8f3a79aa623729a8eb150145",
+      "compilerSettingsChanged": false
+    }
+  ],
+  "reviewFixture": "Synthetic test identity only; not actual user approval",
+  "productionGate": "independent trusted application-supplied review required",
+  "liveProvider": "not-run",
+  "construction": "not-performed",
+  "limitations": "No general prose entailment, reviewer authentication or executable acceptance; conditional construction eligibility only"
+}
