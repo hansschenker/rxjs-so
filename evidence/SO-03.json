@@ -1,0 +1,56 @@
+{
+  "milestone": "SO-03",
+  "date": "2026-12-14",
+  "scope": "SO-02 wire v0.1.0 / RxJS 7.8.2 / Responses API",
+  "environment": {
+    "node": "22.16.0",
+    "typescript": "5.8.3",
+    "pythonJsonschema": "4.26.0"
+  },
+  "checks": [
+    {
+      "command": "npm run verify:provider",
+      "status": "passed",
+      "typecheck": "passed",
+      "testsPassed": 106,
+      "testsFailed": 0,
+      "so02RegressionTests": 59,
+      "so03ProviderTests": 47
+    },
+    {
+      "command": "python scripts/verify-jsonschema.py",
+      "status": "passed",
+      "testsPassed": 14,
+      "testsFailed": 0
+    },
+    {
+      "command": "npm run verify",
+      "status": "blocked-locally",
+      "reason": "npm registry DNS EAI_AGAIN; actual RxJS 7.8.2 package not installed",
+      "lifecycleTestsPrepared": 24
+    },
+    {
+      "command": "SO_LIVE=1 npm run live",
+      "status": "not-run",
+      "reason": "explicit opt-in and configured API credentials/model required"
+    },
+    {
+      "command": "npm run generate && git diff --exit-code -- spec/linear-workflow.wire.schema.json; npm run verify",
+      "status": "passed-on-github-actions",
+      "verifiedCommit": "b5aa67eb0846cfaa48847b624156855dfc4fcfc3",
+      "typecheck": "passed",
+      "schemaRegeneration": "unchanged",
+      "testsPassed": 130,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "testsCancelled": 0,
+      "lifecycleTestsPassed": 24,
+      "pullRequestRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49317464215",
+      "pushRun": "https://github.com/hansschenker/rxjs-so/actions/runs/49317463642",
+      "jobId": 151751291975
+    }
+  ],
+  "liveProviderCompatibility": "unverified",
+  "semanticAcceptance": "not implemented; candidate only",
+  "ci": "Both pull_request and push jobs succeeded; PR job log confirms 130/130 tests passed using installed RxJS 7.8.2."
+}

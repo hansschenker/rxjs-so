@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["src/schema.ts","src/contract.ts","src/provider.ts","src/openai.ts"]}

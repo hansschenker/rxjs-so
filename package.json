@@ -1,1 +1,25 @@
-{"name":"rxjs-so","version":"0.2.0","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"generate":"node --experimental-strip-types scripts/generate.mjs","typecheck":"tsc --noEmit","test":"node --experimental-strip-types --test tests/*.test.mjs","verify":"npm run typecheck && npm test"},"devDependencies":{"typescript":"5.8.3"}}
+{
+  "name": "rxjs-so",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "generate": "node --experimental-strip-types scripts/generate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "verify": "npm run typecheck && npm test",
+    "typecheck:provider": "tsc -p tsconfig.provider.json",
+    "test:provider": "node --experimental-strip-types --test tests/contract.test.mjs tests/openai.test.mjs",
+    "verify:provider": "npm run typecheck:provider && npm run test:provider",
+    "live": "node --experimental-strip-types scripts/live.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  }
+}
