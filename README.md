@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-03 provider adapter and RxJS lifecycle implemented; local provider verification passed. Full RxJS and live admission gates tracked separately.
+**Date:** 2026-12-14 · **Status:** SO-03 provider adapter and RxJS lifecycle implemented and verified (130/130 tests on GitHub Actions). Live provider admission remains opt-in.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
