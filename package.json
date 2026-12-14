@@ -1,0 +1,1 @@
+{"name":"rxjs-so","version":"0.2.0","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"generate":"node --experimental-strip-types scripts/generate.mjs","typecheck":"tsc --noEmit","test":"node --experimental-strip-types --test tests/*.test.mjs","verify":"npm run typecheck && npm test"},"devDependencies":{"typescript":"5.8.3"}}

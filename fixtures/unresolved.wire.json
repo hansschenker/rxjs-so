@@ -1,0 +1,16 @@
+{
+  "wireVersion": "0.1.0",
+  "result": {
+    "kind": "unresolved",
+    "diagnostics": [
+      {
+        "code": "ambiguous",
+        "message": "How many leading values should be retained?",
+        "clauseIds": [
+          "retain"
+        ],
+        "knowledgeIds": []
+      }
+    ]
+  }
+}

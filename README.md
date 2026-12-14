@@ -3,7 +3,7 @@
 > Semantic knowledge determines meaning. Structured Output constrains representation. CSE constructs behavior.
 
 **Workstream:** SO-01–SO-07 · **Target:** RxJS 7.8.2 / functional TypeScript  
-**Date:** 2026-12-14 · **Status:** SO-01 conceptual design prepared; review pending. No provider implementation or test execution claimed.
+**Date:** 2026-12-14 · **Status:** SO-02 bounded schema contract implemented and locally verified; no live provider call yet. SO-03 next.
 
 Created by **Hans Schenker with ChatGPT (OpenAI)**, contributing interpretation architecture, schema boundaries and verification design.
 
@@ -34,6 +34,7 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 ## Documents
 
 - [SO-01 — Conceptual Foundations](docs/SO-01.md)
+- [SO-02 — Schema Contract](docs/SO-02.md) · [Verification](evidence/SO-02.json)
 - [Architecture and First Principles](docs/ARCHITECTURE.md)
 - [Schema Design Principles](docs/SCHEMA-DESIGN.md)
 - [SO-01–SO-07 Roadmap](docs/ROADMAP.md)
@@ -44,10 +45,25 @@ For a supported profile the candidate may directly resemble a canonical RIM inst
 - [RIM v0.2 — linear workflow](https://github.com/hansschenker/rxjs-rim/blob/70bef22a2fbfa2f6aba8565669f21e73be13f461/spec/linear-workflow.schema.json)
 - [DoubleNumbers canonical example](https://github.com/hansschenker/rxjs-rim/blob/70bef22a2fbfa2f6aba8565669f21e73be13f461/examples/double-numbers.linear.rim.json)
 
-These are separate bounded profiles, not one universal model. SO-02 will audit and formally pin supported revisions, derive provider representations and specify local validation. The links above identify the revisions inspected during SO-01, not a completed compatibility audit.
+These are separate bounded profiles, not one universal model. SO-02 audits both profiles and implements the linear-workflow contract only. See [pins](spec/pins.json), the generated [wire schema](spec/linear-workflow.wire.schema.json), and [DoubleNumbers fixtures](fixtures/). Live provider acceptance is deferred to SO-03.
 
 ## Ecosystem
 
 [Knowledge Web](https://github.com/hansschenker/rxjs-knowledge-web) · [CSE Plan](https://github.com/hansschenker/rxjs-cse-plan) · [CSE](https://github.com/hansschenker/rxjs-cse) · [CF](https://github.com/hansschenker/rxjs-cf) · [Vocabulary](https://github.com/hansschenker/rxjs-vocabulary) · [RKU](https://github.com/hansschenker/rxjs-rku) · [RAG](https://github.com/hansschenker/rxjs-rag) · [RIM](https://github.com/hansschenker/rxjs-rim) · [RIL](https://github.com/hansschenker/rxjs-ril) · [Semantic Topology](https://github.com/hansschenker/rxjs-semantic-topology)
 
 **Non-goals:** independent vocabulary, competing canonical schema, another DSL, LLM-to-operator-chain generator, automatic subscription, execution of model-generated code, or treating schema conformance as semantic correctness.
+
+## Local verification
+
+Node.js 22.13+ and TypeScript 5.8.3. No API key or runtime dependency required.
+
+```sh
+npm install
+npm run generate
+npm run verify
+# Optional independent JSON Schema check (Python):
+python -m pip install -r requirements-dev.txt
+python scripts/verify-jsonschema.py
+```
+
+The schema boundary does not subscribe to or execute any RxJS workflow. The first provider request and explicit RxJS lifecycle are SO-03 deliverables.

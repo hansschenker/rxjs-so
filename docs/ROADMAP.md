@@ -6,8 +6,8 @@ OP-01–OP-22 is completed in the preceding workstream. This plan preserves the 
 
 | ID | Milestone | Deliverable | Acceptance gate | Status |
 | --- | --- | --- | --- | --- |
-| SO-01 | Conceptual Foundations | README, conceptual contract, architecture, schema principles, roadmap | Responsibility boundaries, canonical ownership, limitations reviewed; new destination linked in ecosystem | Design prepared; review and new-repo hub registration pending |
-| SO-02 | Schema Contract | Audit/pin RIM profiles; derive strict wire representation or explicit mapping; versioned diagnostic envelope | Positive and negative fixtures; canonical runtime validation; no silent semantic loss; unsupported cases explicit | Planned |
+| SO-01 | Conceptual Foundations | README, conceptual contract, architecture, schema principles, roadmap | Responsibility boundaries, canonical ownership, limitations reviewed; new destination linked in ecosystem | Merged; new-repo hub registration pending |
+| SO-02 | Schema Contract | Audit/pin RIM profiles; derive strict wire representation or explicit mapping; versioned diagnostic envelope | Positive and negative fixtures; canonical runtime validation; no silent semantic loss; unsupported cases explicit | Implemented / locally verified for v0.2; live provider check deferred to SO-03 |
 | SO-03 | OpenAI Adapter | Functional TypeScript, one bounded intention-to-candidate slice; lazy Observable request | Mocked lifecycle/failure tests; opt-in live check with compatible configured model and server-side credentials | Planned |
 | SO-04 | Semantic Knowledge Integration | Retrieve relevant RKU, vocabulary and CF context with stable provenance | Validate evidence IDs; limit irrelevant context; separate untrusted data from instructions | Planned |
 | SO-05 | Interpretation Benchmark | Independently reviewed expected semantics; positive, negative and ambiguous cases | Report structural validity, semantic accuracy, ambiguity detection, latency, cost and failure rates with pinned inputs | Planned |
