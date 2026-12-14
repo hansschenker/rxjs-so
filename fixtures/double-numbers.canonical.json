@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "0.2.0",
+  "profile": "linear-workflow",
+  "rxjsVersion": "7.8.2",
+  "name": "DoubleNumbers",
+  "topology": "0 → 1",
+  "provenance": {
+    "authoring": "RIL/TypeScript",
+    "vocabularyCommit": "b3bf982dd375bf14e684d2f0c6307a3de7bcb695"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "dependsOn": [],
+      "intention": {
+        "kind": "array-source",
+        "topology": "Production",
+        "cardinality": "0 → 1",
+        "boundaryPolicy": "source.adapt",
+        "parameterization": {
+          "input": {
+            "kind": "binding",
+            "ref": "numbers"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "dependsOn": [
+        "n1"
+      ],
+      "intention": {
+        "kind": "projection",
+        "topology": "Transformation",
+        "cardinality": "1 → 1",
+        "family": "VAL",
+        "strategy": "VAL.Project",
+        "parameterization": {
+          "fn": {
+            "kind": "binding",
+            "ref": "double"
+          }
+        }
+      }
+    },
+    {
+      "id": "n3",
+      "dependsOn": [
+        "n2"
+      ],
+      "intention": {
+        "kind": "take-prefix",
+        "topology": "Transformation",
+        "cardinality": "1 → 1",
+        "family": "LIF",
+        "strategy": "LIF.Take",
+        "position": "head",
+        "parameterization": {
+          "n": 5
+        }
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "ref": "numbers",
+      "kind": "array"
+    },
+    {
+      "ref": "double",
+      "kind": "projection"
+    }
+  ],
+  "outputNode": "n3"
+}

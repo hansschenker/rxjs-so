@@ -1,0 +1,425 @@
+{
+  "type": "object",
+  "properties": {
+    "wireVersion": {
+      "type": "string",
+      "enum": [
+        "0.1.0"
+      ]
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "candidate"
+              ]
+            },
+            "workflow": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/sourceNode"
+                },
+                "transformations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/transformationNode"
+                  }
+                },
+                "bindings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/bindingDeclaration"
+                  }
+                },
+                "outputNode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "source",
+                "transformations",
+                "bindings",
+                "outputNode"
+              ],
+              "additionalProperties": false
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "specified",
+                      "inferred"
+                    ]
+                  },
+                  "clauseIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "knowledgeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "nodeId",
+                  "status",
+                  "clauseIds",
+                  "knowledgeIds"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "workflow",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "unresolved"
+              ]
+            },
+            "diagnostics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "missing",
+                      "ambiguous",
+                      "conflict",
+                      "unsupported"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "clauseIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "knowledgeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "clauseIds",
+                  "knowledgeIds"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "diagnostics"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "wireVersion",
+    "result"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "bindingRef": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "binding"
+          ]
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "arraySource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "array-source"
+          ]
+        },
+        "topology": {
+          "type": "string",
+          "enum": [
+            "Production"
+          ]
+        },
+        "cardinality": {
+          "type": "string",
+          "enum": [
+            "0 → 1"
+          ]
+        },
+        "boundaryPolicy": {
+          "type": "string",
+          "enum": [
+            "source.adapt"
+          ]
+        },
+        "parameterization": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/bindingRef"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "topology",
+        "cardinality",
+        "boundaryPolicy",
+        "parameterization"
+      ],
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "projection"
+          ]
+        },
+        "topology": {
+          "type": "string",
+          "enum": [
+            "Transformation"
+          ]
+        },
+        "cardinality": {
+          "type": "string",
+          "enum": [
+            "1 → 1"
+          ]
+        },
+        "family": {
+          "type": "string",
+          "enum": [
+            "VAL"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "VAL.Project"
+          ]
+        },
+        "parameterization": {
+          "type": "object",
+          "properties": {
+            "fn": {
+              "$ref": "#/$defs/bindingRef"
+            }
+          },
+          "required": [
+            "fn"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "topology",
+        "cardinality",
+        "family",
+        "strategy",
+        "parameterization"
+      ],
+      "additionalProperties": false
+    },
+    "takePrefix": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "take-prefix"
+          ]
+        },
+        "topology": {
+          "type": "string",
+          "enum": [
+            "Transformation"
+          ]
+        },
+        "cardinality": {
+          "type": "string",
+          "enum": [
+            "1 → 1"
+          ]
+        },
+        "family": {
+          "type": "string",
+          "enum": [
+            "LIF"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "LIF.Take"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "head"
+          ]
+        },
+        "parameterization": {
+          "type": "object",
+          "properties": {
+            "n": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "n"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "topology",
+        "cardinality",
+        "family",
+        "strategy",
+        "position",
+        "parameterization"
+      ],
+      "additionalProperties": false
+    },
+    "sourceNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intention": {
+          "$ref": "#/$defs/arraySource"
+        }
+      },
+      "required": [
+        "id",
+        "dependsOn",
+        "intention"
+      ],
+      "additionalProperties": false
+    },
+    "transformationNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intention": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/projection"
+            },
+            {
+              "$ref": "#/$defs/takePrefix"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "dependsOn",
+        "intention"
+      ],
+      "additionalProperties": false
+    },
+    "bindingDeclaration": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "array",
+            "projection"
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "wireVersion": "0.1.0",
+  "result": {
+    "kind": "candidate",
+    "workflow": {
+      "name": "DoubleNumbers",
+      "source": {
+        "id": "n1",
+        "dependsOn": [],
+        "intention": {
+          "kind": "array-source",
+          "topology": "Production",
+          "cardinality": "0 → 1",
+          "boundaryPolicy": "source.adapt",
+          "parameterization": {
+            "input": {
+              "kind": "binding",
+              "ref": "numbers"
+            }
+          }
+        }
+      },
+      "transformations": [
+        {
+          "id": "n2",
+          "dependsOn": [
+            "n1"
+          ],
+          "intention": {
+            "kind": "projection",
+            "topology": "Transformation",
+            "cardinality": "1 → 1",
+            "family": "VAL",
+            "strategy": "VAL.Project",
+            "parameterization": {
+              "fn": {
+                "kind": "binding",
+                "ref": "double"
+              }
+            }
+          }
+        },
+        {
+          "id": "n3",
+          "dependsOn": [
+            "n2"
+          ],
+          "intention": {
+            "kind": "take-prefix",
+            "topology": "Transformation",
+            "cardinality": "1 → 1",
+            "family": "LIF",
+            "strategy": "LIF.Take",
+            "position": "head",
+            "parameterization": {
+              "n": 5
+            }
+          }
+        }
+      ],
+      "bindings": [
+        {
+          "ref": "numbers",
+          "kind": "array"
+        },
+        {
+          "ref": "double",
+          "kind": "projection"
+        }
+      ],
+      "outputNode": "n3"
+    },
+    "evidence": [
+      {
+        "nodeId": "n1",
+        "status": "specified",
+        "clauseIds": [
+          "produce"
+        ],
+        "knowledgeIds": []
+      },
+      {
+        "nodeId": "n2",
+        "status": "specified",
+        "clauseIds": [
+          "project"
+        ],
+        "knowledgeIds": []
+      },
+      {
+        "nodeId": "n3",
+        "status": "specified",
+        "clauseIds": [
+          "retain"
+        ],
+        "knowledgeIds": []
+      }
+    ]
+  }
+}

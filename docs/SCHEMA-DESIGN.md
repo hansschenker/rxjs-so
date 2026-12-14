@@ -1,6 +1,6 @@
 # Schema Design Principles — SO-02 handoff
 
-**SO-01 design constraints only; no provider wire schema has been selected or implemented.**
+**Historical SO-01 design constraints.** See the implemented [SO-02 contract](SO-02.md) for scope, versioned mapping and verification results.
 
 ## Structural validity versus semantic correctness
 
@@ -44,4 +44,4 @@ Distinguish at least refusal, incomplete result, schema incompatibility/rejectio
 - [ ] Demonstrate no silent semantic loss and preserve unresolved decisions.
 - [ ] Record actual verification results and remaining limitations.
 
-No checkbox above is claimed complete by SO-01.
+The checklist is the original SO-01 handoff. [SO-02](SO-02.md) records completed local checks and the remaining live-provider gate.

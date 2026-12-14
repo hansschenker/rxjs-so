@@ -1,0 +1,19 @@
+{
+  "workflowName": "DoubleNumbers",
+  "clauseIds": [
+    "produce",
+    "project",
+    "retain"
+  ],
+  "knowledgeIds": [],
+  "bindings": [
+    {
+      "ref": "numbers",
+      "kind": "array"
+    },
+    {
+      "ref": "double",
+      "kind": "projection"
+    }
+  ]
+}

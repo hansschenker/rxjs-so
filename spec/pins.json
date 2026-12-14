@@ -1,0 +1,12 @@
+{
+  "repository": "hansschenker/rxjs-rim",
+  "revision": "70bef22a2fbfa2f6aba8565669f21e73be13f461",
+  "profiles": {
+    "concurrency": {"version":"0.1.0","path":"spec/rim.schema.json","blob":"7c5a4dbccdb887cea994fe9541c5a41b001dd5ef","support":"audited-only"},
+    "linear-workflow": {"version":"0.2.0","path":"spec/linear-workflow.schema.json","blob":"b93dd511f552cede92edae8f0f0d258e6d33c44d","snapshot":"spec/pinned/linear-workflow.schema.json","support":"wire-0.1.0"}
+  },
+  "reference": {"path":"examples/double-numbers.linear.rim.json","blob":"545ff256d81b05af93c3b3e60dad70f12f5e4e07","snapshot":"fixtures/double-numbers.canonical.json"},
+  "rilValidator": {"repository":"hansschenker/rxjs-ril","revision":"700d03b2465624f7ccb48dbf4f3c13e65b6ee0fe","path":"src/validate.ts"},
+  "wireVersion":"0.1.0",
+  "rxjsVersion":"7.8.2"
+}

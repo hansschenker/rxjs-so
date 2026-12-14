@@ -1,0 +1,16 @@
+{
+  "milestone":"SO-02",
+  "date":"2026-12-14",
+  "scope":"RIM v0.2 linear-workflow / SO wire v0.1.0",
+  "environment":{"node":"22.16.0","typescript":"5.8.3","pythonJsonschema":"4.26.0"},
+  "checks":[
+    {"command":"npm run typecheck","status":"passed"},
+    {"command":"npm run generate","status":"passed"},
+    {"command":"npm test","status":"passed","passed":59,"failed":0},
+    {"command":"python scripts/verify-jsonschema.py","status":"passed","schemasChecked":2,"passed":14,"failed":0}
+  ],
+  "liveProviderCall":"not-run",
+  "rxjsExecution":"not-run; not in scope",
+  "semanticAcceptance":"not implemented; candidate only",
+  "limits":"Node JSON parsing and a finite profile-specific schema subset; independently checked fixtures, not general JSON Schema conformance or proof of semantic correctness."
+}

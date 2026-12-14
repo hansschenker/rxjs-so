@@ -1,0 +1,14 @@
+[
+  {
+    "id": "produce",
+    "text": "Produce values from the array numbers."
+  },
+  {
+    "id": "project",
+    "text": "Project each value with the provided double function."
+  },
+  {
+    "id": "retain",
+    "text": "Retain the first five values."
+  }
+]
